@@ -40,7 +40,7 @@
 <style>
 /* Главная: герой с телефоном, линия пульса, карта нагрузки на настоящем силуэте из приложения */
 .hero { position: relative; padding-block: clamp(40px, 6vw, 80px) 0; overflow: hidden; }
-.hero::before { content: ""; position: absolute; inset: -20% -10% auto; height: 80%; background: radial-gradient(60% 60% at 70% 30%, rgba(255, 106, 0, 0.32), transparent 70%), radial-gradient(40% 50% at 15% 10%, rgba(255, 179, 26, 0.12), transparent 70%); pointer-events: none; }
+.hero::before { content: ""; position: absolute; inset: -20% -10% auto; height: 80%; background: radial-gradient(60% 60% at 70% 30%, rgba(47, 155, 255, 0.32), transparent 70%), radial-gradient(40% 50% at 15% 10%, rgba(127, 208, 255, 0.12), transparent 70%); pointer-events: none; }
 .hero .wrap { position: relative; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; }
 .hero h1 { font-size: clamp(48px, 8.4vw, 112px); margin: 14px 0 20px; }
 .hero h1 em { font-style: italic; color: transparent; -webkit-text-stroke: 2px var(--ac); }
@@ -89,7 +89,7 @@
 .bar em { font-style: normal; font-family: var(--f-mono); font-size: 13px; text-align: right; }
 
 /* карта нагрузки */
-.load { background: radial-gradient(70% 60% at 30% 40%, rgba(255, 106, 0, 0.12), transparent 70%), var(--panel); border-block: 1px solid var(--line); }
+.load { background: radial-gradient(70% 60% at 30% 40%, rgba(47, 155, 255, 0.12), transparent 70%), var(--panel); border-block: 1px solid var(--line); }
 .load .grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; margin-top: 30px; }
 .mapbox { background: var(--bg); border: 1px solid var(--line); border-radius: 28px; padding: 22px 18px 18px; }
 .bm { display: flex; justify-content: space-around; align-items: flex-end; }
@@ -117,6 +117,13 @@
 .more b { display: block; font-size: 15.5px; margin-bottom: 4px; }
 .more span { color: var(--mut); font-size: 14px; }
 
+.nutri { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
+.nphone { display: flex; justify-content: center; }
+.nlist { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 14px; }
+.nlist li { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 18px 22px; }
+.nlist b { display: block; font-size: 16px; margin-bottom: 4px; }
+.nlist span { color: var(--mut); font-size: 14.5px; }
+@media (max-width: 860px) { .nutri { grid-template-columns: 1fr; } }
 .screens { background: linear-gradient(180deg, var(--bg), var(--panel) 40%, var(--bg)); }
 .head-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
 .rail { display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 34px 0 20px; scrollbar-width: none; }
@@ -161,7 +168,7 @@
 #faq .faq { max-width: 820px; margin: 34px auto 0; }
 
 .dl { text-align: center; position: relative; overflow: hidden; }
-.dl::before { content: ""; position: absolute; inset: auto -20% -60% -20%; height: 120%; background: radial-gradient(50% 50% at 50% 50%, rgba(255, 106, 0, 0.35), transparent 70%); pointer-events: none; }
+.dl::before { content: ""; position: absolute; inset: auto -20% -60% -20%; height: 120%; background: radial-gradient(50% 50% at 50% 50%, rgba(47, 155, 255, 0.35), transparent 70%); pointer-events: none; }
 .dl .wrap { position: relative; }
 .dl h2.d { font-size: clamp(42px, 7vw, 92px); }
 .dl .lead { margin: 0 auto; }
@@ -200,6 +207,7 @@
     <a class="logo" href="" aria-label="GymPulse"><img src="img/logo.png" alt="GymPulse" width="66" height="30"></a>
     <ul>
       <li><a href="#features"><span data-l="ru">Возможности</span><span data-l="en">Features</span></a></li>
+      <li><a href="#food"><span data-l="ru">Питание</span><span data-l="en">Nutrition</span></a></li>
       <li><a href="#load"><span data-l="ru">Карта нагрузки</span><span data-l="en">Load map</span></a></li>
       <li><a href="#programs"><span data-l="ru">Программы</span><span data-l="en">Programs</span></a></li>
       <li><a href="support.html"><span data-l="ru">Поддержка</span><span data-l="en">Support</span></a></li>
@@ -216,7 +224,7 @@
     <div>
       <div class="eyebrow"><span data-l="ru">Дневник тренировок и питания в Telegram</span><span data-l="en">Workout and nutrition log in Telegram</span></div>
       <h1 class="d"><span data-l="ru">Тренируйся.<br>Записывай.<br><em>Расти.</em></span><span data-l="en">Train.<br>Track.<br><em>Grow.</em></span></h1>
-      <p class="lead"><span data-l="ru">Записывайте подходы в пару касаний. GymPulse сам посчитает ранг силы, покажет, какие мышцы получили нагрузку, и подскажет вес на следующую тренировку.</span><span data-l="en">Log a set in two taps. GymPulse works out your strength rank, shows which muscles took the load and suggests the weight for your next session.</span></p>
+      <p class="lead"><span data-l="ru">Записывайте подходы и еду в пару касаний. GymPulse сам посчитает ранг силы, покажет нагрузку на мышцы, подскажет вес на следующую тренировку и норму калорий.</span><span data-l="en">Log sets and meals in a couple of taps. GymPulse works out your strength rank, shows the load on every muscle, suggests the weight for your next session and your daily calories.</span></p>
       <div class="cta">
         <a class="btn btn-ac" href="https://t.me/GymPulseapp" target="_blank" rel="noopener"><span data-l="ru">Открыть в Telegram</span><span data-l="en">Open in Telegram</span></a>
         <a class="btn btn-gh" href="#screens"><span data-l="ru">Посмотреть экраны</span><span data-l="en">See the app</span></a>
@@ -225,20 +233,20 @@
     </div>
     <div class="stage">
       <div class="phone"><img src="img/home.jpg" alt="GymPulse" width="1206" height="2622"></div>
-      <div class="chip c1"><span class="hex" aria-hidden="true"></span><div><span data-l="ru">Ранг: Золото</span><span data-l="en">Rank: Gold</span><small><span data-l="ru">Грудь · жим лёжа</span><span data-l="en">Chest · bench press</span></small></div></div>
-      <div class="chip c2"><span class="n" data-l="ru">+2,5 кг</span><span class="n" data-l="en">+5 lb</span><div><span data-l="ru">Новая цель</span><span data-l="en">New target</span><small><span data-l="ru">Жим лёжа 102,5 × 6</span><span data-l="en">Bench press 225 × 6</span></small></div></div>
-      <div class="chip c3"><span class="fl" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M12 21c3.9 0 6.5-2.6 6.5-6.3 0-3.3-2.1-5.4-3.8-7.3-.5 1.8-1.5 2.8-2.7 3.2.2-2.7-.8-5.4-3.3-7.6-.3 3.3-2.1 5.1-3.6 7.1-1 1.3-1.6 2.9-1.6 4.6C5.5 18.4 8.1 21 12 21z" fill="#FF7A00"/></svg></span><div><span data-l="ru">4 дня на этой неделе</span><span data-l="en">4 days this week</span><small><span data-l="ru">серия продолжается</span><span data-l="en">streak is on</span></small></div></div>
+      <div class="chip c1"><span class="hex" aria-hidden="true"></span><div><span data-l="ru">Ранг: Золото</span><span data-l="en">Rank: Gold</span><small><span data-l="ru">Новичок III · 2,98 из 5</span><span data-l="en">Novice III · 2.98 of 5</span></small></div></div>
+      <div class="chip c2"><span class="n">+5 lb</span><div><span data-l="ru">Новая цель</span><span data-l="en">New target</span><small><span data-l="ru">Жим гантелей лёжа 70 × 5</span><span data-l="en">Dumbbell bench press 70 × 5</span></small></div></div>
+      <div class="chip c3"><span class="fl" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M12 21c3.9 0 6.5-2.6 6.5-6.3 0-3.3-2.1-5.4-3.8-7.3-.5 1.8-1.5 2.8-2.7 3.2.2-2.7-.8-5.4-3.3-7.6-.3 3.3-2.1 5.1-3.6 7.1-1 1.3-1.6 2.9-1.6 4.6C5.5 18.4 8.1 21 12 21z" fill="#FF7A00"/></svg></span><div><span data-l="ru">4 недели подряд</span><span data-l="en">4 weeks in a row</span><small><span data-l="ru">серия продолжается</span><span data-l="en">streak is on</span></small></div></div>
     </div>
   </div>
   <svg class="pulse" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
-    <defs><linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#FF7A00" stop-opacity="0"/><stop offset=".45" stop-color="#FF7A00"/><stop offset=".55" stop-color="#FFB31A"/><stop offset="1" stop-color="#FFB31A" stop-opacity="0"/></linearGradient></defs>
+    <defs><linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#2F9BFF" stop-opacity="0"/><stop offset=".45" stop-color="#2F9BFF"/><stop offset=".55" stop-color="#7FD0FF"/><stop offset="1" stop-color="#7FD0FF" stop-opacity="0"/></linearGradient></defs>
     <path d="M0 60 H470 l18 -12 l16 26 l22 -66 l26 90 l20 -58 l14 20 H1200"/>
   </svg>
 </header>
 
 <div class="stats">
   <div class="wrap">
-    <div class="stat"><b>740+</b><span data-l="ru">упражнений с анимацией техники</span><span data-l="en">exercises with form animations</span></div>
+    <div class="stat"><b>440+</b><span data-l="ru">упражнений в каталоге</span><span data-l="en">exercises in the library</span></div>
     <div class="stat"><b>23</b><span data-l="ru">готовые программы</span><span data-l="en">ready-made programs</span></div>
     <div class="stat"><b>6</b><span data-l="ru">рангов силы</span><span data-l="en">strength ranks</span></div>
     <div class="stat"><b>7</b><span data-l="ru">языков</span><span data-l="en">languages</span></div>
@@ -273,9 +281,9 @@
       <article class="card f-tgt rv">
         <h3><span data-l="ru">Умные цели</span><span data-l="en">Smart targets</span></h3>
         <p><span data-l="ru">Сделали верхнюю границу диапазона повторов, и GymPulse предложит добавить вес. Не сделали, тогда сначала добираем повторы.</span><span data-l="en">Hit the top of your rep range and GymPulse suggests more weight. Fall short and it asks for the reps first.</span></p>
-        <div class="set-row"><span class="nm"><span data-l="ru">Жим лёжа</span><span data-l="en">Bench press</span></span><span class="p" data-l="ru">+2,5 кг</span><span class="p" data-l="en">+5 lb</span><span class="v" data-l="ru">102,5×6</span><span class="v" data-l="en">225×6</span></div>
-        <div class="set-row"><span class="nm"><span data-l="ru">Тяга верхнего блока</span><span data-l="en">Lat pulldown</span></span><span class="p" data-l="ru">+2,5 кг</span><span class="p" data-l="en">+5 lb</span><span class="v" data-l="ru">72,5×8</span><span class="v" data-l="en">160×8</span></div>
-        <div class="set-row"><span class="nm"><span data-l="ru">Подтягивания</span><span data-l="en">Pull-ups</span></span><span class="p" data-l="ru">+1 повт.</span><span class="p" data-l="en">+1 rep</span><span class="v">×11</span></div>
+        <div class="set-row"><span class="nm"><span data-l="ru">Жим гантелей лёжа</span><span data-l="en">Dumbbell bench press</span></span><span class="p">+5 lb</span><span class="v">65×3</span></div>
+        <div class="set-row"><span class="nm"><span data-l="ru">Тяга верхнего блока</span><span data-l="en">Lat pulldown</span></span><span class="p">+5 lb</span><span class="v">105×3</span></div>
+        <div class="set-row"><span class="nm"><span data-l="ru">Подтягивания с весом</span><span data-l="en">Weighted pull-ups</span></span><span class="p" data-l="ru">+1 повт.</span><span class="p" data-l="en">+1 rep</span><span class="v">20×6</span></div>
       </article>
 
       <article class="card f-rec rv">
@@ -288,6 +296,24 @@
           <div class="bar"><span data-l="ru">Ноги</span><span data-l="en">Legs</span><span class="t"><i style="width:100%;background:#2FD27A"></i></span><em style="color:#2FD27A">100%</em></div>
         </div>
       </article>
+    </div>
+  </div>
+</section>
+
+<section class="food" id="food">
+  <div class="wrap">
+    <div class="nutri">
+      <div class="nphone rv"><div class="phone"><img loading="lazy" src="img/food.jpg" alt="" width="828" height="1800"></div></div>
+      <div>
+        <div class="eyebrow"><span data-l="ru">Питание</span><span data-l="en">Nutrition</span></div>
+        <h2 class="d slash"><span data-l="ru">Еда без калькулятора</span><span data-l="en">Food without the maths</span></h2>
+        <p class="lead"><span data-l="ru">GymPulse считает норму калорий и БЖУ по вашему росту, весу, возрасту, цели и числу тренировок в неделю. Остаётся добавлять еду.</span><span data-l="en">GymPulse works out your calories and macros from your height, weight, age, goal and weekly training. All that is left is to log your food.</span></p>
+        <ul class="nlist">
+          <li><b data-l="ru">Норма под вас</b><b data-l="en">A target built for you</b><span data-l="ru">Формула Миффлина — Сан-Жеора, белок 1,6–2,2 г на кг веса, жиры около четверти калорий, остальное углеводы. Цель можно поправить вручную.</span><span data-l="en">Mifflin–St Jeor formula, 1.6–2.2 g of protein per kg, about a quarter of calories from fat and the rest from carbs. You can adjust the goal by hand.</span></li>
+          <li><b data-l="ru">Фото и штрихкод</b><b data-l="en">Photo and barcode</b><span data-l="ru">Сфотографируйте блюдо, и ИИ оценит калории и БЖУ. Штрихкод находит продукт в базе. Результат всегда можно поправить.</span><span data-l="en">Snap your plate and AI estimates calories and macros. A barcode finds the product in the database. You can always edit the result.</span></li>
+          <li><b data-l="ru">Готовые рационы</b><b data-l="en">Ready-made meal plans</b><span data-l="ru">На похудение, поддержание и набор массы. Граммовки пересчитываются под вашу норму.</span><span data-l="en">For cutting, maintenance and gaining. Portions are rescaled to your own target.</span></li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -322,9 +348,9 @@
     <div class="more rv">
       <div><b data-l="ru">Таймер отдыха</b><b data-l="en">Rest timer</b><span data-l="ru">Запускается сам после подхода. Время зависит от вашей цели.</span><span data-l="en">Starts by itself after each set. The length depends on your goal.</span></div>
       <div><b data-l="ru">Калькулятор блинов</b><b data-l="en">Plate calculator</b><span data-l="ru">Какие блины вешать на ваш гриф, в кг или lb.</span><span data-l="en">Which plates go on your bar, in kg or lb.</span></div>
-      <div><b data-l="ru">Каталог упражнений</b><b data-l="en">Exercise library</b><span data-l="ru">740+ упражнений с анимацией техники и фильтром по мышцам и инвентарю. Нет нужного — впишите своё.</span><span data-l="en">740+ exercises with form animations, filtered by muscle and equipment. Missing one? Add your own.</span></div>
+      <div><b data-l="ru">Каталог упражнений</b><b data-l="en">Exercise library</b><span data-l="ru">440+ упражнений с фильтром по мышцам и инвентарю и подсказкой по технике. Нет нужного: впишите своё.</span><span data-l="en">440+ exercises filtered by muscle and equipment, with form guidance. Missing one? Add your own.</span></div>
       <div><b data-l="ru">Рейтинг атлетов</b><b data-l="en">Leaderboard</b><span data-l="ru">Сила, объём и регулярность по миру или вашей стране. Участие по желанию.</span><span data-l="en">Strength, volume and consistency, worldwide or in your country. Opt-in only.</span></div>
-      <div><b data-l="ru">Челленджи и опыт</b><b data-l="en">Challenges and XP</b><span data-l="ru">Задания на неделю и месяц, уровни и очки опыта за тренировки.</span><span data-l="en">Weekly and monthly goals, levels and XP for every workout.</span></div>
+      <div><b data-l="ru">Челленджи и достижения</b><b data-l="en">Challenges and badges</b><span data-l="ru">Задания на неделю и месяц, очки опыта и 24 достижения за тренировки.</span><span data-l="en">Weekly and monthly goals, XP and 24 badges to earn from your workouts.</span></div>
       <div><b data-l="ru">Карточки для сторис</b><b data-l="en">Story cards</b><span data-l="ru">Итог тренировки картинкой или прозрачным стикером.</span><span data-l="en">Share a workout as an image or a transparent sticker.</span></div>
       <div><b data-l="ru">Облако и копии</b><b data-l="en">Cloud and backups</b><span data-l="ru">Синхронизация между устройствами и ежедневные копии за 14 дней.</span><span data-l="en">Sync across devices plus daily backups for 14 days.</span></div>
       <div><b data-l="ru">Замеры тела</b><b data-l="en">Body measurements</b><span data-l="ru">Обхваты, вес и процент жира с графиками изменений.</span><span data-l="en">Girths, weight and body fat with progress charts.</span></div>
@@ -343,15 +369,15 @@
       <div class="rail-nav"><button type="button" id="prev" aria-label="Previous">←</button><button type="button" id="next" aria-label="Next">→</button></div>
     </div>
     <div class="rail" id="rail">
-      <figure><div class="phone"><img loading="lazy" src="img/home.jpg" alt="" width="1206" height="2622"></div><figcaption><b data-l="ru">Главная</b><b data-l="en">Home</b><span data-l="ru">Неделя, серия и быстрый старт</span><span data-l="en">Your week, streak and quick start</span></figcaption></figure>
-      <figure><div class="phone"><img loading="lazy" src="img/rec.jpg" alt="" width="1206" height="2622"></div><figcaption><b data-l="ru">Восстановление</b><b data-l="en">Recovery</b><span data-l="ru">Какие мышцы готовы к работе</span><span data-l="en">Which muscles are ready</span></figcaption></figure>
-      <figure><div class="phone"><img loading="lazy" src="img/rank.jpg" alt="" width="1206" height="2622"></div><figcaption><b data-l="ru">Прогресс</b><b data-l="en">Progress</b><span data-l="ru">Ранг каждой группы мышц</span><span data-l="en">A rank for every muscle group</span></figcaption></figure>
-      <figure><div class="phone"><img loading="lazy" src="img/tgt.jpg" alt="" width="1206" height="2622"></div><figcaption><b data-l="ru">Цели</b><b data-l="en">Targets</b><span data-l="ru">Вес на следующую тренировку</span><span data-l="en">Weight for your next session</span></figcaption></figure>
-      <figure><div class="phone"><img loading="lazy" src="img/load.jpg" alt="" width="1206" height="2622"></div><figcaption><b data-l="ru">Нагрузка</b><b data-l="en">Load</b><span data-l="ru">Подходы на группу за 30 дней</span><span data-l="en">Sets per muscle group, 30 days</span></figcaption></figure>
-      <figure><div class="phone"><img loading="lazy" src="img/prog.jpg" alt="" width="1206" height="2622"></div><figcaption><b data-l="ru">Программы</b><b data-l="en">Programs</b><span data-l="ru">Свои и готовые, старт в одно касание</span><span data-l="en">Yours and ready-made, one tap to start</span></figcaption></figure>
-      <figure><div class="phone"><img loading="lazy" src="img/chal.jpg" alt="" width="1206" height="2622"></div><figcaption><b data-l="ru">Челленджи</b><b data-l="en">Challenges</b><span data-l="ru">Уровни, опыт и задания</span><span data-l="en">Levels, XP and goals</span></figcaption></figure>
-      <figure><div class="phone"><img loading="lazy" src="img/lb.jpg" alt="" width="1206" height="2622"></div><figcaption><b data-l="ru">Рейтинг</b><b data-l="en">Leaderboard</b><span data-l="ru">Ваше место в мире и стране</span><span data-l="en">Your place worldwide and at home</span></figcaption></figure>
-      <figure><div class="phone"><img loading="lazy" src="img/hist.jpg" alt="" width="1206" height="2622"></div><figcaption><b data-l="ru">История</b><b data-l="en">History</b><span data-l="ru">Календарь и все тренировки</span><span data-l="en">Calendar and every workout</span></figcaption></figure>
+      <figure><div class="phone"><img loading="lazy" src="img/home.jpg" alt="" width="828" height="1800"></div><figcaption><b data-l="ru">Главная</b><b data-l="en">Home</b><span data-l="ru">Неделя, серия и быстрый старт</span><span data-l="en">Your week, streak and quick start</span></figcaption></figure>
+      <figure><div class="phone"><img loading="lazy" src="img/prog.jpg" alt="" width="828" height="1800"></div><figcaption><b data-l="ru">Программы</b><b data-l="en">Programs</b><span data-l="ru">Свои и готовые, в зале и дома</span><span data-l="en">Yours and ready-made, gym and home</span></figcaption></figure>
+      <figure><div class="phone"><img loading="lazy" src="img/food.jpg" alt="" width="828" height="1800"></div><figcaption><b data-l="ru">Питание</b><b data-l="en">Nutrition</b><span data-l="ru">Калории, БЖУ, фото и штрихкод</span><span data-l="en">Calories, macros, photo and barcode</span></figcaption></figure>
+      <figure><div class="phone"><img loading="lazy" src="img/rank.jpg" alt="" width="828" height="1800"></div><figcaption><b data-l="ru">Прогресс</b><b data-l="en">Progress</b><span data-l="ru">Ранг силы и баланс тела</span><span data-l="en">Strength rank and body balance</span></figcaption></figure>
+      <figure><div class="phone"><img loading="lazy" src="img/tgt.jpg" alt="" width="828" height="1800"></div><figcaption><b data-l="ru">Цели</b><b data-l="en">Targets</b><span data-l="ru">Вес на следующую тренировку</span><span data-l="en">Weight for your next session</span></figcaption></figure>
+      <figure><div class="phone"><img loading="lazy" src="img/rec.jpg" alt="" width="828" height="1800"></div><figcaption><b data-l="ru">Восстановление</b><b data-l="en">Recovery</b><span data-l="ru">Какие мышцы готовы к работе</span><span data-l="en">Which muscles are ready</span></figcaption></figure>
+      <figure><div class="phone"><img loading="lazy" src="img/ex.jpg" alt="" width="828" height="1800"></div><figcaption><b data-l="ru">Упражнения</b><b data-l="en">Exercises</b><span data-l="ru">Каталог с поиском и фильтрами</span><span data-l="en">Searchable, filterable library</span></figcaption></figure>
+      <figure><div class="phone"><img loading="lazy" src="img/lb.jpg" alt="" width="828" height="1800"></div><figcaption><b data-l="ru">Рейтинг</b><b data-l="en">Leaderboard</b><span data-l="ru">Ваше место в мире и стране</span><span data-l="en">Your place worldwide and at home</span></figcaption></figure>
+      <figure><div class="phone"><img loading="lazy" src="img/prof.jpg" alt="" width="828" height="1800"></div><figcaption><b data-l="ru">Профиль</b><b data-l="en">Profile</b><span data-l="ru">Ранг, рекорды и достижения</span><span data-l="en">Rank, records and badges</span></figcaption></figure>
     </div>
   </div>
 </section>
@@ -413,7 +439,9 @@
       <details><summary><span data-l="ru">Когда GymPulse выйдет в App Store и Google Play?</span><span data-l="en">When will GymPulse be in the App Store and Google Play?</span></summary><p data-l="ru">Приложения для магазинов готовятся к публикации. Как только они пройдут проверку, ссылки появятся на этой странице. Пока GymPulse доступен в Telegram.</p><p data-l="en">The store apps are being prepared. Store links will appear on this page once they pass review. Until then GymPulse is available in Telegram.</p></details>
       <details><summary><span data-l="ru">Нужен ли интернет в зале?</span><span data-l="en">Do I need internet at the gym?</span></summary><p data-l="ru">Нет. Тренировка записывается без сети, а в облако уходит, когда связь появится.</p><p data-l="en">No. Workouts are logged offline and sync to the cloud once you are back online.</p></details>
       <details><summary><span data-l="ru">Как считается ранг силы?</span><span data-l="en">How is the strength rank calculated?</span></summary><p data-l="ru">Лучший подход переводится в расчётный одноповторный максимум и сравнивается с нормативами StrengthLog и Strength Level для вашего пола и веса тела. Уровней шесть: от Бронзы до Элиты.</p><p data-l="en">Your best set is converted to an estimated one-rep max and compared with StrengthLog and Strength Level standards for your sex and body weight. There are six tiers, from Bronze to Elite.</p></details>
-      <details><summary><span data-l="ru">Сколько упражнений и есть ли техника?</span><span data-l="en">How many exercises, and is there form guidance?</span></summary><p data-l="ru">Больше 740 упражнений для зала и дома: штанга, гантели, тренажёры, блоки, гири, резинки и собственный вес. Почти у каждого есть анимация техники и пошаговое описание, а список можно отфильтровать по группе мышц и инвентарю. Анимации загружаются из интернета, записывать тренировку можно и без сети.</p><p data-l="en">Over 740 exercises for the gym and home: barbell, dumbbells, machines, cables, kettlebells, bands and bodyweight. Nearly all have a form animation and step-by-step instructions, and you can filter by muscle group and equipment. Animations load from the internet; logging works offline.</p></details>
+      <details><summary><span data-l="ru">Сколько упражнений и есть ли подсказки по технике?</span><span data-l="en">How many exercises, and is there form guidance?</span></summary><p data-l="ru">Больше 440 упражнений для зала и дома: штанга, гантели, тренажёры, блоки, гири, резинки и собственный вес. У упражнений есть картинка с подсветкой работающих мышц и описание техники, а список можно отфильтровать по группе мышц и инвентарю. Записывать тренировку можно и без сети.</p><p data-l="en">Over 440 exercises for the gym and home: barbell, dumbbells, machines, cables, kettlebells, bands and bodyweight. Each has an image highlighting the working muscles and a technique description, and you can filter by muscle group and equipment. Logging works offline.</p></details>
+      <details><summary><span data-l="ru">Как считается норма калорий и БЖУ?</span><span data-l="en">How are calories and macros calculated?</span></summary><p data-l="ru">Базовый обмен считается по формуле Миффлина — Сан-Жеора, дальше он умножается на коэффициент активности по числу тренировок в неделю. Для похудения калории снижаются на 20%, для набора массы повышаются на 10%. Белок 1,6–2,2 г на кг веса, жиры около 25% калорий, остальное углеводы. Это ориентир, а не медицинская рекомендация, и цель всегда можно изменить вручную.</p><p data-l="en">Basal metabolism uses the Mifflin–St Jeor formula, multiplied by an activity factor based on your weekly workouts. Cutting lowers calories by 20% and gaining raises them by 10%. Protein is 1.6–2.2 g per kg, fat about 25% of calories and the rest is carbs. It is a guideline, not medical advice, and you can always set your own goal.</p></details>
+      <details><summary><span data-l="ru">Как работает подсчёт калорий по фото?</span><span data-l="en">How does photo calorie counting work?</span></summary><p data-l="ru">Вы фотографируете блюдо, ИИ оценивает состав и вес порций, а вы можете поправить результат перед записью. В день доступно ограниченное число распознаваний, оно показано на экране питания. Оценка по фото приблизительная.</p><p data-l="en">Take a photo of your meal, AI estimates the ingredients and portions, and you can edit the result before saving. There is a daily limit of recognitions shown on the nutrition screen. Photo estimates are approximate.</p></details>
       <details><summary><span data-l="ru">Подойдёт, если я тренируюсь дома?</span><span data-l="en">Does it work for home training?</span></summary><p data-l="ru">Да. В разделе «Дома» есть программы на собственном весе, с турником, брусьями, стулом или гантелями и фильтр по инвентарю.</p><p data-l="en">Yes. The Home section has programs for bodyweight, a pull-up bar, dip bars, a chair or dumbbells, with an equipment filter.</p></details>
       <details><summary><span data-l="ru">Как перенести данные на новый телефон?</span><span data-l="en">How do I move to a new phone?</span></summary><p data-l="ru">Войдите в тот же аккаунт. Тренировки, программы и настройки загрузятся из облака.</p><p data-l="en">Sign in to the same account. Your workouts, programs and settings load from the cloud.</p></details>
       <details><summary><span data-l="ru">Какие языки есть?</span><span data-l="en">Which languages are supported?</span></summary><p data-l="ru">Русский, украинский, английский, испанский, французский, немецкий и китайский. По умолчанию приложение берёт язык телефона.</p><p data-l="en">English, Russian, Ukrainian, Spanish, French, German and Chinese. By default the app uses your phone's language.</p></details>
@@ -427,16 +455,6 @@
     <h2 class="d"><span data-l="ru">Каждый подход<br>на счету</span><span data-l="en">Every rep<br>counts</span></h2>
     <p class="lead"><span data-l="ru">GymPulse уже работает в Telegram. Приложения для iPhone и Android скоро выйдут.</span><span data-l="en">GymPulse already works in Telegram. iPhone and Android apps are coming soon.</span></p>
     <div class="cta" style="justify-content:center;margin-bottom:22px"><a class="btn btn-ac" href="https://t.me/GymPulseapp" target="_blank" rel="noopener"><span data-l="ru">Открыть бота в Telegram</span><span data-l="en">Open the Telegram bot</span></a><a class="btn btn-gh" href="https://t.me/gympulse1" target="_blank" rel="noopener"><span data-l="ru">Канал GymPulse</span><span data-l="en">GymPulse channel</span></a><a class="btn btn-gh" href="https://www.tiktok.com/@gympulsefit" target="_blank" rel="noopener"><span data-l="ru">TikTok</span><span data-l="en">TikTok</span></a></div>
-    <div class="stores">
-      <div class="store" role="img" aria-label="App Store">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#F5F3F1" d="M16.37 12.6c-.02-2.16 1.77-3.2 1.85-3.25-1.01-1.47-2.58-1.67-3.13-1.7-1.33-.13-2.6.79-3.28.79-.68 0-1.72-.77-2.83-.75-1.45.02-2.8.85-3.55 2.15-1.52 2.63-.39 6.52 1.09 8.65.72 1.04 1.58 2.21 2.7 2.17 1.09-.04 1.5-.7 2.81-.7 1.31 0 1.68.7 2.83.68 1.17-.02 1.91-1.06 2.62-2.11.83-1.21 1.17-2.38 1.19-2.44-.03-.01-2.28-.87-2.3-3.49zM14.2 6.25c.6-.73 1-1.73.89-2.74-.86.04-1.9.57-2.52 1.3-.55.64-1.04 1.67-.91 2.65.96.08 1.94-.49 2.54-1.21z"/></svg>
-        <div><small><span data-l="ru">Скоро в</span><span data-l="en">Coming soon to the</span></small><b>App Store</b></div>
-      </div>
-      <div class="store" role="img" aria-label="Google Play">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#2FD27A" d="M4.2 2.6 13.6 12l-9.4 9.4c-.4-.2-.7-.7-.7-1.3V3.9c0-.6.3-1.1.7-1.3z"/><path fill="#FFD233" d="M17 8.6 13.6 12 17 15.4l3.6-2.1c1-.6 1-2 0-2.6L17 8.6z"/><path fill="#3B9BFF" d="M4.2 2.6c.4-.2.9-.2 1.4.1L17 8.6 13.6 12 4.2 2.6z"/><path fill="#FF3B30" d="M13.6 12 17 15.4 5.6 21.3c-.5.3-1 .3-1.4.1L13.6 12z"/></svg>
-        <div><small><span data-l="ru">Скоро в</span><span data-l="en">Coming soon on</span></small><b>Google Play</b></div>
-      </div>
-    </div>
     <div class="mail"><span style="color:var(--mut);font-size:14px"><span data-l="ru">Вопросы и идеи:</span><span data-l="en">Questions and ideas:</span></span><code id="mail">gympulse.development@gmail.com</code><button type="button" class="btn btn-gh" data-copy="mail"><span class="c0"><span data-l="ru">Копировать</span><span data-l="en">Copy</span></span><span class="c1"><span data-l="ru">Скопировано</span><span data-l="en">Copied</span></span></button></div>
   </div>
 </section>
@@ -455,7 +473,7 @@
       <a href="https://t.me/gympulse1" target="_blank" rel="noopener">Telegram</a>
       <a href="https://www.tiktok.com/@gympulsefit" target="_blank" rel="noopener">TikTok</a>
     </nav>
-    <small><span data-l="ru">© 2026 GymPulse. App Store является товарным знаком Apple Inc., Google Play является товарным знаком Google LLC.</span><span data-l="en">© 2026 GymPulse. App Store is a trademark of Apple Inc. Google Play is a trademark of Google LLC.</span></small>
+    <small><span data-l="ru">© 2026 GymPulse.</span><span data-l="en">© 2026 GymPulse.</span></small>
   </div>
 </footer>
 <script src="site.js"></script>
