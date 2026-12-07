@@ -40,7 +40,7 @@
 <style>
 /* Главная: герой с телефоном, линия пульса, карта нагрузки на настоящем силуэте из приложения */
 .hero { position: relative; padding-block: clamp(40px, 6vw, 80px) 0; overflow: hidden; }
-.hero::before { content: ""; position: absolute; inset: -20% -10% auto; height: 80%; background: radial-gradient(60% 60% at 70% 30%, rgba(47, 155, 255, 0.32), transparent 70%), radial-gradient(40% 50% at 15% 10%, rgba(127, 208, 255, 0.12), transparent 70%); pointer-events: none; }
+.hero::before { content: ""; position: absolute; inset: -20% -10% auto; height: 80%; background: radial-gradient(60% 60% at 70% 30%, rgba(255, 106, 0, 0.32), transparent 70%), radial-gradient(40% 50% at 15% 10%, rgba(255, 179, 26, 0.12), transparent 70%); pointer-events: none; }
 .hero .wrap { position: relative; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; }
 .hero h1 { font-size: clamp(48px, 8.4vw, 112px); margin: 14px 0 20px; }
 .hero h1 em { font-style: italic; color: transparent; -webkit-text-stroke: 2px var(--ac); }
@@ -89,7 +89,7 @@
 .bar em { font-style: normal; font-family: var(--f-mono); font-size: 13px; text-align: right; }
 
 /* карта нагрузки */
-.load { background: radial-gradient(70% 60% at 30% 40%, rgba(47, 155, 255, 0.12), transparent 70%), var(--panel); border-block: 1px solid var(--line); }
+.load { background: radial-gradient(70% 60% at 30% 40%, rgba(255, 106, 0, 0.12), transparent 70%), var(--panel); border-block: 1px solid var(--line); }
 .load .grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; margin-top: 30px; }
 .mapbox { background: var(--bg); border: 1px solid var(--line); border-radius: 28px; padding: 22px 18px 18px; }
 .bm { display: flex; justify-content: space-around; align-items: flex-end; }
@@ -168,7 +168,7 @@
 #faq .faq { max-width: 820px; margin: 34px auto 0; }
 
 .dl { text-align: center; position: relative; overflow: hidden; }
-.dl::before { content: ""; position: absolute; inset: auto -20% -60% -20%; height: 120%; background: radial-gradient(50% 50% at 50% 50%, rgba(47, 155, 255, 0.35), transparent 70%); pointer-events: none; }
+.dl::before { content: ""; position: absolute; inset: auto -20% -60% -20%; height: 120%; background: radial-gradient(50% 50% at 50% 50%, rgba(255, 106, 0, 0.35), transparent 70%); pointer-events: none; }
 .dl .wrap { position: relative; }
 .dl h2.d { font-size: clamp(42px, 7vw, 92px); }
 .dl .lead { margin: 0 auto; }
@@ -232,14 +232,14 @@
       <div class="soon"><span class="dot" aria-hidden="true"></span><span data-l="ru">Уже работает в Telegram · скоро в App Store и Google Play</span><span data-l="en">Live in Telegram · coming soon to the App Store and Google Play</span></div>
     </div>
     <div class="stage">
-      <div class="phone"><img src="img/home.jpg" alt="GymPulse" width="1206" height="2622"></div>
+      <div class="phone"><img data-l="ru" src="img/ru/home.jpg" alt="GymPulse" width="828" height="1800"><img data-l="en" src="img/en/home.jpg" alt="GymPulse" width="828" height="1800"></div>
       <div class="chip c1"><span class="hex" aria-hidden="true"></span><div><span data-l="ru">Ранг: Золото</span><span data-l="en">Rank: Gold</span><small><span data-l="ru">Новичок III · 2,98 из 5</span><span data-l="en">Novice III · 2.98 of 5</span></small></div></div>
       <div class="chip c2"><span class="n">+5 lb</span><div><span data-l="ru">Новая цель</span><span data-l="en">New target</span><small><span data-l="ru">Жим гантелей лёжа 70 × 5</span><span data-l="en">Dumbbell bench press 70 × 5</span></small></div></div>
       <div class="chip c3"><span class="fl" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M12 21c3.9 0 6.5-2.6 6.5-6.3 0-3.3-2.1-5.4-3.8-7.3-.5 1.8-1.5 2.8-2.7 3.2.2-2.7-.8-5.4-3.3-7.6-.3 3.3-2.1 5.1-3.6 7.1-1 1.3-1.6 2.9-1.6 4.6C5.5 18.4 8.1 21 12 21z" fill="#FF7A00"/></svg></span><div><span data-l="ru">4 недели подряд</span><span data-l="en">4 weeks in a row</span><small><span data-l="ru">серия продолжается</span><span data-l="en">streak is on</span></small></div></div>
     </div>
   </div>
   <svg class="pulse" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
-    <defs><linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#2F9BFF" stop-opacity="0"/><stop offset=".45" stop-color="#2F9BFF"/><stop offset=".55" stop-color="#7FD0FF"/><stop offset="1" stop-color="#7FD0FF" stop-opacity="0"/></linearGradient></defs>
+    <defs><linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#FF7A00" stop-opacity="0"/><stop offset=".45" stop-color="#FF7A00"/><stop offset=".55" stop-color="#FFB31A"/><stop offset="1" stop-color="#FFB31A" stop-opacity="0"/></linearGradient></defs>
     <path d="M0 60 H470 l18 -12 l16 26 l22 -66 l26 90 l20 -58 l14 20 H1200"/>
   </svg>
 </header>
@@ -303,7 +303,7 @@
 <section class="food" id="food">
   <div class="wrap">
     <div class="nutri">
-      <div class="nphone rv"><div class="phone"><img loading="lazy" src="img/food.jpg" alt="" width="828" height="1800"></div></div>
+      <div class="nphone rv"><div class="phone"><img data-l="ru" loading="lazy" src="img/ru/food.jpg" alt="" width="828" height="1800"><img data-l="en" loading="lazy" src="img/en/food.jpg" alt="" width="828" height="1800"></div></div>
       <div>
         <div class="eyebrow"><span data-l="ru">Питание</span><span data-l="en">Nutrition</span></div>
         <h2 class="d slash"><span data-l="ru">Еда без калькулятора</span><span data-l="en">Food without the maths</span></h2>
@@ -369,15 +369,16 @@
       <div class="rail-nav"><button type="button" id="prev" aria-label="Previous">←</button><button type="button" id="next" aria-label="Next">→</button></div>
     </div>
     <div class="rail" id="rail">
-      <figure><div class="phone"><img loading="lazy" src="img/home.jpg" alt="" width="828" height="1800"></div><figcaption><b data-l="ru">Главная</b><b data-l="en">Home</b><span data-l="ru">Неделя, серия и быстрый старт</span><span data-l="en">Your week, streak and quick start</span></figcaption></figure>
-      <figure><div class="phone"><img loading="lazy" src="img/prog.jpg" alt="" width="828" height="1800"></div><figcaption><b data-l="ru">Программы</b><b data-l="en">Programs</b><span data-l="ru">Свои и готовые, в зале и дома</span><span data-l="en">Yours and ready-made, gym and home</span></figcaption></figure>
-      <figure><div class="phone"><img loading="lazy" src="img/food.jpg" alt="" width="828" height="1800"></div><figcaption><b data-l="ru">Питание</b><b data-l="en">Nutrition</b><span data-l="ru">Калории, БЖУ, фото и штрихкод</span><span data-l="en">Calories, macros, photo and barcode</span></figcaption></figure>
-      <figure><div class="phone"><img loading="lazy" src="img/rank.jpg" alt="" width="828" height="1800"></div><figcaption><b data-l="ru">Прогресс</b><b data-l="en">Progress</b><span data-l="ru">Ранг силы и баланс тела</span><span data-l="en">Strength rank and body balance</span></figcaption></figure>
-      <figure><div class="phone"><img loading="lazy" src="img/tgt.jpg" alt="" width="828" height="1800"></div><figcaption><b data-l="ru">Цели</b><b data-l="en">Targets</b><span data-l="ru">Вес на следующую тренировку</span><span data-l="en">Weight for your next session</span></figcaption></figure>
-      <figure><div class="phone"><img loading="lazy" src="img/rec.jpg" alt="" width="828" height="1800"></div><figcaption><b data-l="ru">Восстановление</b><b data-l="en">Recovery</b><span data-l="ru">Какие мышцы готовы к работе</span><span data-l="en">Which muscles are ready</span></figcaption></figure>
-      <figure><div class="phone"><img loading="lazy" src="img/ex.jpg" alt="" width="828" height="1800"></div><figcaption><b data-l="ru">Упражнения</b><b data-l="en">Exercises</b><span data-l="ru">Каталог с поиском и фильтрами</span><span data-l="en">Searchable, filterable library</span></figcaption></figure>
-      <figure><div class="phone"><img loading="lazy" src="img/lb.jpg" alt="" width="828" height="1800"></div><figcaption><b data-l="ru">Рейтинг</b><b data-l="en">Leaderboard</b><span data-l="ru">Ваше место в мире и стране</span><span data-l="en">Your place worldwide and at home</span></figcaption></figure>
-      <figure><div class="phone"><img loading="lazy" src="img/prof.jpg" alt="" width="828" height="1800"></div><figcaption><b data-l="ru">Профиль</b><b data-l="en">Profile</b><span data-l="ru">Ранг, рекорды и достижения</span><span data-l="en">Rank, records and badges</span></figcaption></figure>
+      <figure><div class="phone"><img data-l="ru" loading="lazy" src="img/ru/home.jpg" alt="" width="828" height="1800"><img data-l="en" loading="lazy" src="img/en/home.jpg" alt="" width="828" height="1800"></div><figcaption><b data-l="ru">Главная</b><b data-l="en">Home</b><span data-l="ru">Неделя, серия и быстрый старт</span><span data-l="en">Your week, streak and quick start</span></figcaption></figure>
+      <figure><div class="phone"><img data-l="ru" loading="lazy" src="img/ru/prog.jpg" alt="" width="828" height="1800"><img data-l="en" loading="lazy" src="img/en/prog.jpg" alt="" width="828" height="1800"></div><figcaption><b data-l="ru">Программы</b><b data-l="en">Programs</b><span data-l="ru">Свои и готовые, в зале и дома</span><span data-l="en">Yours and ready-made, gym and home</span></figcaption></figure>
+      <figure><div class="phone"><img data-l="ru" loading="lazy" src="img/ru/food.jpg" alt="" width="828" height="1800"><img data-l="en" loading="lazy" src="img/en/food.jpg" alt="" width="828" height="1800"></div><figcaption><b data-l="ru">Питание</b><b data-l="en">Nutrition</b><span data-l="ru">Калории, БЖУ, фото и штрихкод</span><span data-l="en">Calories, macros, photo and barcode</span></figcaption></figure>
+      <figure><div class="phone"><img data-l="ru" loading="lazy" src="img/ru/rank.jpg" alt="" width="828" height="1800"><img data-l="en" loading="lazy" src="img/en/rank.jpg" alt="" width="828" height="1800"></div><figcaption><b data-l="ru">Прогресс</b><b data-l="en">Progress</b><span data-l="ru">Ранг силы и баланс тела</span><span data-l="en">Strength rank and body balance</span></figcaption></figure>
+      <figure><div class="phone"><img data-l="ru" loading="lazy" src="img/ru/tgt.jpg" alt="" width="828" height="1800"><img data-l="en" loading="lazy" src="img/en/tgt.jpg" alt="" width="828" height="1800"></div><figcaption><b data-l="ru">Цели</b><b data-l="en">Targets</b><span data-l="ru">Вес на следующую тренировку</span><span data-l="en">Weight for your next session</span></figcaption></figure>
+      <figure><div class="phone"><img data-l="ru" loading="lazy" src="img/ru/load.jpg" alt="" width="828" height="1800"><img data-l="en" loading="lazy" src="img/en/load.jpg" alt="" width="828" height="1800"></div><figcaption><b data-l="ru">Нагрузка</b><b data-l="en">Load</b><span data-l="ru">Подходы на каждую мышцу за 30 дней</span><span data-l="en">Sets per muscle over 30 days</span></figcaption></figure>
+      <figure><div class="phone"><img data-l="ru" loading="lazy" src="img/ru/rec.jpg" alt="" width="828" height="1800"><img data-l="en" loading="lazy" src="img/en/rec.jpg" alt="" width="828" height="1800"></div><figcaption><b data-l="ru">Восстановление</b><b data-l="en">Recovery</b><span data-l="ru">Какие мышцы готовы к работе</span><span data-l="en">Which muscles are ready</span></figcaption></figure>
+      <figure><div class="phone"><img data-l="ru" loading="lazy" src="img/ru/lb.jpg" alt="" width="828" height="1800"><img data-l="en" loading="lazy" src="img/en/lb.jpg" alt="" width="828" height="1800"></div><figcaption><b data-l="ru">Рейтинг</b><b data-l="en">Leaderboard</b><span data-l="ru">Ваше место в мире и стране</span><span data-l="en">Your place worldwide and at home</span></figcaption></figure>
+      <figure><div class="phone"><img data-l="ru" loading="lazy" src="img/ru/prof.jpg" alt="" width="828" height="1800"><img data-l="en" loading="lazy" src="img/en/prof.jpg" alt="" width="828" height="1800"></div><figcaption><b data-l="ru">Профиль</b><b data-l="en">Profile</b><span data-l="ru">Ранг, рекорды и достижения</span><span data-l="en">Rank, records and badges</span></figcaption></figure>
+      <figure><div class="phone"><img data-l="ru" loading="lazy" src="img/ru/chal.jpg" alt="" width="828" height="1800"><img data-l="en" loading="lazy" src="img/en/chal.jpg" alt="" width="828" height="1800"></div><figcaption><b data-l="ru">Челленджи</b><b data-l="en">Challenges</b><span data-l="ru">Опыт, уровни и награды за тренировки</span><span data-l="en">XP, levels and workout rewards</span></figcaption></figure>
     </div>
   </div>
 </section>
