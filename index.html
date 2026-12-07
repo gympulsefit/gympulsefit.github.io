@@ -93,7 +93,7 @@
 .load .grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; margin-top: 30px; }
 .mapbox { background: var(--bg); border: 1px solid var(--line); border-radius: 28px; padding: 22px 18px 18px; }
 .bm { display: flex; justify-content: space-around; align-items: flex-end; }
-.bm .fig { position: relative; width: 40%; aspect-ratio: 460 / 1098; }
+.bm .fig { position: relative; width: 40%; aspect-ratio: 564 / 1100; }
 .bm .fig img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .bm .fig i { position: absolute; inset: 0; -webkit-mask: var(--m) center / 100% 100% no-repeat; mask: var(--m) center / 100% 100% no-repeat; background: transparent; opacity: 0; transition: background-color .55s ease, opacity .55s ease; }
 .mapbox .cap { display: flex; justify-content: space-around; font-family: var(--f-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--mut); margin-top: 6px; }
@@ -141,6 +141,27 @@
 
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 40px; }
 .prog { padding: 30px; display: flex; flex-direction: column; }
+.prog { position: relative; overflow: hidden; transition: transform .3s ease, border-color .3s ease; }
+.prog:hover { transform: translateY(-4px); }
+.prog:not(.home) { background: radial-gradient(120% 80% at 100% 0%, rgba(255,122,0,0.14), transparent 60%), var(--panel); }
+.prog:not(.home):hover { border-color: rgba(255,122,0,0.45); }
+.prog .phead { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.prog .big { font-family: var(--f-display); font-style: italic; font-weight: 800; font-size: 76px; line-height: .8; letter-spacing: -0.03em; background: linear-gradient(180deg, var(--ac-2), var(--ac)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.prog.home .big { background: none; color: var(--on-ac); opacity: .92; }
+.prog .lvl { display: flex; gap: 4px; height: 8px; margin-top: 20px; }
+.prog .lvl i { border-radius: 99px; background: var(--ac); opacity: .35; }
+.prog .lvl i:nth-child(2) { opacity: .65; }
+.prog .lvl i:nth-child(3) { opacity: 1; }
+.prog.home .lvl i { background: var(--on-ac); opacity: .25; }
+.prog.home .lvl i:nth-child(2) { opacity: .5; }
+.prog.home .lvl i:nth-child(3) { opacity: .85; }
+.prog .lvl-k { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; font-size: 12.5px; color: var(--mut); }
+.prog .lvl-k b { color: var(--fg); font-family: var(--f-mono); font-weight: 700; }
+.prog.home .lvl-k { color: rgba(26,14,0,0.7); }
+.prog.home .lvl-k b { color: var(--on-ac); }
+.prog li { transition: padding-left .2s ease; }
+.prog li:hover { padding-left: 6px; }
+
 .prog .tag { align-self: flex-start; display: inline-flex; font-family: var(--f-mono); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 7px 12px; border-radius: 10px; background: var(--ac-soft); color: var(--ac-2); }
 .prog ul { list-style: none; margin: 20px 0 0; padding: 0; display: grid; counter-reset: p; }
 .prog li { counter-increment: p; display: grid; grid-template-columns: 30px 1fr auto; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); }
@@ -246,7 +267,7 @@
 
 <div class="stats">
   <div class="wrap">
-    <div class="stat"><b>440+</b><span data-l="ru">упражнений в каталоге</span><span data-l="en">exercises in the library</span></div>
+    <div class="stat"><b>460+</b><span data-l="ru">упражнений в каталоге</span><span data-l="en">exercises in the library</span></div>
     <div class="stat"><b>23</b><span data-l="ru">готовые программы</span><span data-l="en">ready-made programs</span></div>
     <div class="stat"><b>6</b><span data-l="ru">рангов силы</span><span data-l="en">strength ranks</span></div>
     <div class="stat"><b>7</b><span data-l="ru">языков</span><span data-l="en">languages</span></div>
@@ -325,7 +346,7 @@
     <p class="lead"><span data-l="ru">После тренировки мышцы окрашиваются по полученной работе: серые без нагрузки, зелёные слегка, красные на максимуме. Выберите тренировку, чтобы посмотреть.</span><span data-l="en">After every workout the muscles are coloured by the work they got: grey for none, green for a little, red for the most. Pick a workout to try it.</span></p>
     <div class="grid">
       <div class="mapbox rv">
-        <div class="bm" id="bodymap" role="img" aria-label="Muscle load map"><div class="fig"><img src="img/body/front.webp" alt="" width="460" height="1098" decoding="async"><i data-g="0" style="--m:url(img/body/front_0.webp)"></i><i data-g="1" style="--m:url(img/body/front_1.webp)"></i><i data-g="2" style="--m:url(img/body/front_2.webp)"></i><i data-g="3" style="--m:url(img/body/front_3.webp)"></i><i data-g="4" style="--m:url(img/body/front_4.webp)"></i><i data-g="5" style="--m:url(img/body/front_5.webp)"></i></div><div class="fig"><img src="img/body/back.webp" alt="" width="460" height="1098" decoding="async"><i data-g="1" style="--m:url(img/body/back_1.webp)"></i><i data-g="2" style="--m:url(img/body/back_2.webp)"></i><i data-g="3" style="--m:url(img/body/back_3.webp)"></i><i data-g="4" style="--m:url(img/body/back_4.webp)"></i></div></div>
+        <div class="bm" id="bodymap" role="img" aria-label="Muscle load map"><div class="fig"><img src="img/body/front.webp" alt="" width="564" height="1100" decoding="async"><i data-g="0" style="--m:url(img/body/front_0.webp)"></i><i data-g="2" style="--m:url(img/body/front_2.webp)"></i><i data-g="3" style="--m:url(img/body/front_3.webp)"></i><i data-g="4" style="--m:url(img/body/front_4.webp)"></i><i data-g="5" style="--m:url(img/body/front_5.webp)"></i></div><div class="fig"><img src="img/body/back.webp" alt="" width="564" height="1100" decoding="async"><i data-g="1" style="--m:url(img/body/back_1.webp)"></i><i data-g="2" style="--m:url(img/body/back_2.webp)"></i><i data-g="3" style="--m:url(img/body/back_3.webp)"></i><i data-g="4" style="--m:url(img/body/back_4.webp)"></i></div></div>
         <div class="cap"><span data-l="ru">Спереди</span><span data-l="en">Front</span><span data-l="ru">Сзади</span><span data-l="en">Back</span></div>
         <div class="heat" aria-hidden="true">0 <i class="z"></i><i style="background:#2FD27A"></i><i style="background:#A6E03A"></i><i style="background:#FFD233"></i><i style="background:#FF8A1F"></i><i style="background:#FF3B30"></i> MAX</div>
       </div>
@@ -348,7 +369,7 @@
     <div class="more rv">
       <div><b data-l="ru">Таймер отдыха</b><b data-l="en">Rest timer</b><span data-l="ru">Запускается сам после подхода. Время зависит от вашей цели.</span><span data-l="en">Starts by itself after each set. The length depends on your goal.</span></div>
       <div><b data-l="ru">Калькулятор блинов</b><b data-l="en">Plate calculator</b><span data-l="ru">Какие блины вешать на ваш гриф, в кг или lb.</span><span data-l="en">Which plates go on your bar, in kg or lb.</span></div>
-      <div><b data-l="ru">Каталог упражнений</b><b data-l="en">Exercise library</b><span data-l="ru">440+ упражнений с фильтром по мышцам и инвентарю и подсказкой по технике. Нет нужного: впишите своё.</span><span data-l="en">440+ exercises filtered by muscle and equipment, with form guidance. Missing one? Add your own.</span></div>
+      <div><b data-l="ru">Каталог упражнений</b><b data-l="en">Exercise library</b><span data-l="ru">460+ упражнений с фильтром по мышцам и инвентарю и подсказкой по технике. Нет нужного: впишите своё.</span><span data-l="en">460+ exercises filtered by muscle and equipment, with form guidance. Missing one? Add your own.</span></div>
       <div><b data-l="ru">Рейтинг атлетов</b><b data-l="en">Leaderboard</b><span data-l="ru">Сила, объём и регулярность по миру или вашей стране. Участие по желанию.</span><span data-l="en">Strength, volume and consistency, worldwide or in your country. Opt-in only.</span></div>
       <div><b data-l="ru">Челленджи и достижения</b><b data-l="en">Challenges and badges</b><span data-l="ru">Задания на неделю и месяц, очки опыта и 24 достижения за тренировки.</span><span data-l="en">Weekly and monthly goals, XP and 24 badges to earn from your workouts.</span></div>
       <div><b data-l="ru">Карточки для сторис</b><b data-l="en">Story cards</b><span data-l="ru">Итог тренировки картинкой или прозрачным стикером.</span><span data-l="en">Share a workout as an image or a transparent sticker.</span></div>
@@ -387,10 +408,12 @@
   <div class="wrap">
     <div class="eyebrow"><span data-l="ru">Программы</span><span data-l="en">Programs</span></div>
     <h2 class="d slash"><span data-l="ru">В зале или дома</span><span data-l="en">Gym or home</span></h2>
-    <p class="lead"><span data-l="ru">15 программ для зала и 8 для дома, от новичка до продвинутого. Начните любую в одно касание или сделайте на её основе свою.</span><span data-l="en">15 gym programs and 8 for home, from beginner to advanced. Start one in a tap or use it as the base for your own.</span></p>
+    <p class="lead"><span data-l="ru">58 готовых программ: 50 для зала и 8 для дома, от новичка до продвинутого. Начните любую в одно касание или сделайте на её основе свою.</span><span data-l="en">58 ready-made programs: 50 for the gym and 8 for home, from beginner to advanced. Start one in a tap or use it as the base for your own.</span></p>
     <div class="split">
       <div class="card prog rv">
-        <span class="tag"><span data-l="ru">В зале · 15</span><span data-l="en">Gym · 15</span></span>
+        <div class="phead"><span class="tag"><span data-l="ru">В зале</span><span data-l="en">Gym</span></span><span class="big">50</span></div>
+        <div class="lvl" aria-hidden="true"><i style="flex:14"></i><i style="flex:19"></i><i style="flex:17"></i></div>
+        <div class="lvl-k"><span><b>14</b> <span data-l="ru">новичкам</span><span data-l="en">beginner</span></span><span><b>19</b> <span data-l="ru">средний</span><span data-l="en">intermediate</span></span><span><b>17</b> <span data-l="ru">продвинутым</span><span data-l="en">advanced</span></span></div>
         <ul>
           <li><span class="n"><span data-l="ru">Жим: грудь, плечи, трицепс</span><span data-l="en">Push: chest, shoulders, triceps</span></span><span class="m"><span data-l="ru">5 упр.</span><span data-l="en">5 ex.</span></span></li>
           <li><span class="n"><span data-l="ru">Тяга: спина и бицепс</span><span data-l="en">Pull: back and biceps</span></span><span class="m"><span data-l="ru">5 упр.</span><span data-l="en">5 ex.</span></span></li>
@@ -398,10 +421,12 @@
           <li><span class="n"><span data-l="ru">Верх тела в тренажёрах</span><span data-l="en">Upper body on machines</span></span><span class="m"><span data-l="ru">6 упр.</span><span data-l="en">6 ex.</span></span></li>
           <li><span class="n"><span data-l="ru">Сила: базовые упражнения</span><span data-l="en">Strength: the big lifts</span></span><span class="m"><span data-l="ru">5 упр.</span><span data-l="en">5 ex.</span></span></li>
         </ul>
-        <p class="pmore"><span data-l="ru"><b>+ ещё 10</b> — руки, ягодицы, пресс и другие</span><span data-l="en"><b>+ 10 more</b> — arms, glutes, abs and others</span></p>
+        <p class="pmore"><span data-l="ru"><b>+ ещё 45</b> — классические схемы 5×5, 5/3/1, GZCLP, PHUL, руки, ягодицы, пресс и другие</span><span data-l="en"><b>+ 45 more</b> — classic 5×5, 5/3/1, GZCLP, PHUL, arms, glutes, abs and others</span></p>
       </div>
       <div class="card prog home rv">
-        <span class="tag"><span data-l="ru">Дома · 8</span><span data-l="en">Home · 8</span></span>
+        <div class="phead"><span class="tag"><span data-l="ru">Дома</span><span data-l="en">Home</span></span><span class="big">8</span></div>
+        <div class="lvl" aria-hidden="true"><i style="flex:3"></i><i style="flex:4"></i><i style="flex:1"></i></div>
+        <div class="lvl-k"><span><b>3</b> <span data-l="ru">новичкам</span><span data-l="en">beginner</span></span><span><b>4</b> <span data-l="ru">средний</span><span data-l="en">intermediate</span></span><span><b>1</b> <span data-l="ru">продвинутым</span><span data-l="en">advanced</span></span></div>
         <ul>
           <li><span class="n"><span data-l="ru">Старт дома</span><span data-l="en">Home starter</span></span><span class="m"><span data-l="ru">без инвентаря</span><span data-l="en">no equipment</span></span></li>
           <li><span class="n"><span data-l="ru">Всё тело: турник и пол</span><span data-l="en">Full body: bar and floor</span></span><span class="m"><span data-l="ru">турник</span><span data-l="en">pull-up bar</span></span></li>
@@ -440,7 +465,7 @@
       <details><summary><span data-l="ru">Когда GymPulse выйдет в App Store и Google Play?</span><span data-l="en">When will GymPulse be in the App Store and Google Play?</span></summary><p data-l="ru">Приложения для магазинов готовятся к публикации. Как только они пройдут проверку, ссылки появятся на этой странице. Пока GymPulse доступен в Telegram.</p><p data-l="en">The store apps are being prepared. Store links will appear on this page once they pass review. Until then GymPulse is available in Telegram.</p></details>
       <details><summary><span data-l="ru">Нужен ли интернет в зале?</span><span data-l="en">Do I need internet at the gym?</span></summary><p data-l="ru">Нет. Тренировка записывается без сети, а в облако уходит, когда связь появится.</p><p data-l="en">No. Workouts are logged offline and sync to the cloud once you are back online.</p></details>
       <details><summary><span data-l="ru">Как считается ранг силы?</span><span data-l="en">How is the strength rank calculated?</span></summary><p data-l="ru">Лучший подход переводится в расчётный одноповторный максимум и сравнивается с нормативами StrengthLog и Strength Level для вашего пола и веса тела. Уровней шесть: от Бронзы до Элиты.</p><p data-l="en">Your best set is converted to an estimated one-rep max and compared with StrengthLog and Strength Level standards for your sex and body weight. There are six tiers, from Bronze to Elite.</p></details>
-      <details><summary><span data-l="ru">Сколько упражнений и есть ли подсказки по технике?</span><span data-l="en">How many exercises, and is there form guidance?</span></summary><p data-l="ru">Больше 440 упражнений для зала и дома: штанга, гантели, тренажёры, блоки, гири, резинки и собственный вес. У упражнений есть картинка с подсветкой работающих мышц и описание техники, а список можно отфильтровать по группе мышц и инвентарю. Записывать тренировку можно и без сети.</p><p data-l="en">Over 440 exercises for the gym and home: barbell, dumbbells, machines, cables, kettlebells, bands and bodyweight. Each has an image highlighting the working muscles and a technique description, and you can filter by muscle group and equipment. Logging works offline.</p></details>
+      <details><summary><span data-l="ru">Сколько упражнений и есть ли подсказки по технике?</span><span data-l="en">How many exercises, and is there form guidance?</span></summary><p data-l="ru">Больше 460 упражнений для зала и дома: штанга, гантели, тренажёры, блоки, гири, резинки и собственный вес. У упражнений есть картинка с подсветкой работающих мышц и описание техники, а список можно отфильтровать по группе мышц и инвентарю. Записывать тренировку можно и без сети.</p><p data-l="en">Over 460 exercises for the gym and home: barbell, dumbbells, machines, cables, kettlebells, bands and bodyweight. Each has an image highlighting the working muscles and a technique description, and you can filter by muscle group and equipment. Logging works offline.</p></details>
       <details><summary><span data-l="ru">Как считается норма калорий и БЖУ?</span><span data-l="en">How are calories and macros calculated?</span></summary><p data-l="ru">Базовый обмен считается по формуле Миффлина — Сан-Жеора, дальше он умножается на коэффициент активности по числу тренировок в неделю. Для похудения калории снижаются на 20%, для набора массы повышаются на 10%. Белок 1,6–2,2 г на кг веса, жиры около 25% калорий, остальное углеводы. Это ориентир, а не медицинская рекомендация, и цель всегда можно изменить вручную.</p><p data-l="en">Basal metabolism uses the Mifflin–St Jeor formula, multiplied by an activity factor based on your weekly workouts. Cutting lowers calories by 20% and gaining raises them by 10%. Protein is 1.6–2.2 g per kg, fat about 25% of calories and the rest is carbs. It is a guideline, not medical advice, and you can always set your own goal.</p></details>
       <details><summary><span data-l="ru">Как работает подсчёт калорий по фото?</span><span data-l="en">How does photo calorie counting work?</span></summary><p data-l="ru">Вы фотографируете блюдо, ИИ оценивает состав и вес порций, а вы можете поправить результат перед записью. В день доступно ограниченное число распознаваний, оно показано на экране питания. Оценка по фото приблизительная.</p><p data-l="en">Take a photo of your meal, AI estimates the ingredients and portions, and you can edit the result before saving. There is a daily limit of recognitions shown on the nutrition screen. Photo estimates are approximate.</p></details>
       <details><summary><span data-l="ru">Подойдёт, если я тренируюсь дома?</span><span data-l="en">Does it work for home training?</span></summary><p data-l="ru">Да. В разделе «Дома» есть программы на собственном весе, с турником, брусьями, стулом или гантелями и фильтр по инвентарю.</p><p data-l="en">Yes. The Home section has programs for bodyweight, a pull-up bar, dip bars, a chair or dumbbells, with an equipment filter.</p></details>
