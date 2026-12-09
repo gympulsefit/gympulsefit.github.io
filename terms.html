@@ -7,7 +7,7 @@
 <meta name="gp:title-ru" content="GymPulse — Условия использования">
 <meta name="gp:title-en" content="GymPulse — Terms of Use">
 <meta name="description" content="Условия использования GymPulse. GymPulse Terms of Use.">
-<meta name="theme-color" content="#08070A">
+<meta name="theme-color" content="#000000">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vhCojYVqglzWc3rxSe71ZzEY8ykdeRPMenTMEMSjk7M=' 'sha256-+N1O2ZhB4fCDuWW6IZrmTO3uLFp5yGKeGTYfXfHgf4A=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://tsquteboyugfvkewymhu.supabase.co; connect-src 'self' https://tsquteboyugfvkewymhu.supabase.co wss://tsquteboyugfvkewymhu.supabase.co; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <script>if (self !== top) { try { top.location.href = self.location.href; } catch (e) {} document.documentElement.style.display = 'none'; }</script>
 
@@ -33,25 +33,42 @@
 <script>(function(){var l;try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('gp_lang')}catch(e){}if(l!=='ru'&&l!=='en')l=/^(ru|uk|be|kk)/i.test(navigator.language||'')?'ru':'en';document.documentElement.lang=l})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,700;1,800;1,900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="strip"><div class="wrap"><span data-l="ru"><b>СКОРО</b> в App Store и Google Play</span><span data-l="en"><b>COMING SOON</b> to the App Store and Google Play</span></div></div>
+<div class="strip"><div class="wrap"><a href="https://t.me/GymPulseapp" target="_blank" rel="noopener" style="text-decoration:none"><span data-l="ru"><b>Доступно в Telegram</b> · iOS и Android готовятся к публикации</span><span data-l="en"><b>Live in Telegram</b> · iOS and Android coming soon</span></a></div></div>
 <nav class="top" aria-label="GymPulse">
   <div class="wrap">
     <a class="logo" href="./" aria-label="GymPulse"><img src="img/logo.png" alt="GymPulse" width="66" height="30"></a>
     <ul>
-      <li><a href="./#features"><span data-l="ru">Возможности</span><span data-l="en">Features</span></a></li>
-      <li><a href="./#load"><span data-l="ru">Карта нагрузки</span><span data-l="en">Load map</span></a></li>
+      <li><a href="./#training"><span data-l="ru">Тренировки</span><span data-l="en">Training</span></a></li>
+      <li><a href="./#ranks"><span data-l="ru">Ранги</span><span data-l="en">Ranks</span></a></li>
+      <li><a href="./#load"><span data-l="ru">Карта мышц</span><span data-l="en">Muscle map</span></a></li>
+      <li><a href="./#food"><span data-l="ru">Питание</span><span data-l="en">Nutrition</span></a></li>
       <li><a href="./#programs"><span data-l="ru">Программы</span><span data-l="en">Programs</span></a></li>
-      <li><a href="support.html"><span data-l="ru">Поддержка</span><span data-l="en">Support</span></a></li>
-      <li><a href="account.html"><span data-l="ru">Аккаунт</span><span data-l="en">Account</span></a></li>
+      <li><a href="./#faq"><span data-l="ru">FAQ</span><span data-l="en">FAQ</span></a></li>
     </ul>
     <div class="lang" role="group" aria-label="Language"><button type="button" data-set="ru">RU</button><button type="button" data-set="en">EN</button></div>
-    <a class="btn btn-ac" href="./#download"><span data-l="ru">Скачать</span><span data-l="en">Download</span></a>
+    <a class="btn btn-ac" href="https://t.me/GymPulseapp" target="_blank" rel="noopener"><span data-l="ru">Открыть в Telegram</span><span data-l="en">Open in Telegram</span></a>
+    <button type="button" class="burger" aria-expanded="false" aria-controls="sheet" aria-label="Меню / Menu"><svg class="m" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
 </nav>
+<div class="sheet" id="sheet" hidden>
+  <ul>
+    <li><a href="./#training"><span data-l="ru">Тренировки</span><span data-l="en">Training</span></a></li>
+    <li><a href="./#ranks"><span data-l="ru">Ранги</span><span data-l="en">Ranks</span></a></li>
+    <li><a href="./#load"><span data-l="ru">Карта мышц</span><span data-l="en">Muscle map</span></a></li>
+    <li><a href="./#food"><span data-l="ru">Питание</span><span data-l="en">Nutrition</span></a></li>
+    <li><a href="./#programs"><span data-l="ru">Программы</span><span data-l="en">Programs</span></a></li>
+    <li><a href="./#faq"><span data-l="ru">FAQ</span><span data-l="en">FAQ</span></a></li>
+    <li><a href="./#plans"><span data-l="ru">Free и Pro</span><span data-l="en">Free vs Pro</span></a></li>
+    <li><a href="support.html"><span data-l="ru">Поддержка</span><span data-l="en">Support</span></a></li>
+    <li><a href="account.html"><span data-l="ru">Аккаунт</span><span data-l="en">Account</span></a></li>
+  </ul>
+  <a class="btn btn-ac" href="https://t.me/GymPulseapp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M21.5 4.5 18.3 19.6c-.2 1-.8 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.8-7.9c.4-.3-.1-.5-.6-.2L6.2 13.5 1.6 12c-1-.3-1-1 .2-1.5L20.2 3.4c.8-.3 1.6.2 1.3 1.1z"/></svg><span data-l="ru">Открыть в Telegram</span><span data-l="en">Open in Telegram</span></a>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-set="ru">RU</button><button type="button" data-set="en">EN</button></div>
+</div>
 
 <main class="doc">
   <div class="wrap">
@@ -654,17 +671,15 @@
 </main>
 <footer>
   <div class="wrap">
-    <a href="./" aria-label="GymPulse"><img src="img/logo.png" alt="GymPulse" width="52" height="24"></a>
-    <nav aria-label="Docs">
-      <a href="support.html"><span data-l="ru">Поддержка</span><span data-l="en">Support</span></a>
-      <a href="privacy.html"><span data-l="ru">Политика конфиденциальности</span><span data-l="en">Privacy policy</span></a>
-      <a href="terms.html"><span data-l="ru">Условия использования</span><span data-l="en">Terms of Use</span></a>
-      <a href="community.html"><span data-l="ru">Правила сообщества</span><span data-l="en">Community Guidelines</span></a>
-      <a href="pro.html"><span data-l="ru">Правила Pro</span><span data-l="en">Pro Policy</span></a>
-      <a href="ip.html"><span data-l="ru">Интеллектуальная собственность</span><span data-l="en">Intellectual property</span></a>
-      <a href="account.html"><span data-l="ru">Управление аккаунтом</span><span data-l="en">Manage account</span></a>
-    </nav>
-    <small><span data-l="ru">© 2026 GymPulse. App Store является товарным знаком Apple Inc., Google Play является товарным знаком Google LLC.</span><span data-l="en">© 2026 GymPulse. App Store is a trademark of Apple Inc. Google Play is a trademark of Google LLC.</span></small>
+    <div class="foot">
+      <div class="brand"><a href="./" aria-label="GymPulse"><img src="img/logo.png" alt="GymPulse" width="66" height="30"></a>
+        <p><span data-l="ru">Тренировки, питание и спортивный прогресс в одном приложении.</span><span data-l="en">Training, nutrition and athletic progress in one app.</span></p>
+        <a class="btn btn-ac" href="https://t.me/GymPulseapp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M21.5 4.5 18.3 19.6c-.2 1-.8 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.8-7.9c.4-.3-.1-.5-.6-.2L6.2 13.5 1.6 12c-1-.3-1-1 .2-1.5L20.2 3.4c.8-.3 1.6.2 1.3 1.1z"/></svg><span data-l="ru">Открыть в Telegram</span><span data-l="en">Open in Telegram</span></a></div>
+      <div><h4><span data-l="ru">Продукт</span><span data-l="en">Product</span></h4><ul><li><a href="./#training"><span data-l="ru">Тренировки</span><span data-l="en">Training</span></a></li><li><a href="./#ranks"><span data-l="ru">Ранги силы</span><span data-l="en">Strength ranks</span></a></li><li><a href="./#load"><span data-l="ru">Карта мышц</span><span data-l="en">Muscle map</span></a></li><li><a href="./#food"><span data-l="ru">Питание</span><span data-l="en">Nutrition</span></a></li><li><a href="./#programs"><span data-l="ru">Программы</span><span data-l="en">Programs</span></a></li><li><a href="./#plans"><span data-l="ru">Free и Pro</span><span data-l="en">Free vs Pro</span></a></li><li><a href="./#faq">FAQ</a></li></ul></div>
+      <div><h4><span data-l="ru">Документы</span><span data-l="en">Legal</span></h4><ul><li><a href="privacy.html"><span data-l="ru">Политика конфиденциальности</span><span data-l="en">Privacy policy</span></a></li><li><a href="terms.html"><span data-l="ru">Условия использования</span><span data-l="en">Terms of Use</span></a></li><li><a href="community.html"><span data-l="ru">Правила сообщества</span><span data-l="en">Community Guidelines</span></a></li><li><a href="pro.html"><span data-l="ru">Правила Pro</span><span data-l="en">Pro Policy</span></a></li><li><a href="ip.html"><span data-l="ru">Интеллектуальная собственность</span><span data-l="en">Intellectual property</span></a></li><li><a href="delete-account.html"><span data-l="ru">Удаление аккаунта</span><span data-l="en">Delete account</span></a></li></ul></div>
+      <div><h4><span data-l="ru">Связь</span><span data-l="en">Contact</span></h4><ul><li><a href="support.html"><span data-l="ru">Поддержка</span><span data-l="en">Support</span></a></li><li><a href="account.html"><span data-l="ru">Управление аккаунтом</span><span data-l="en">Manage account</span></a></li><li><a href="https://t.me/gympulse1" target="_blank" rel="noopener"><span data-l="ru">Telegram-канал</span><span data-l="en">Telegram channel</span></a></li><li><a href="https://www.tiktok.com/@gympulsefit" target="_blank" rel="noopener">TikTok</a></li><li><a href="mailto:gympulse.development@gmail.com">gympulse.development@gmail.com</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 GymPulse</span><span><span data-l="ru">Бот в Telegram: @GymPulseapp</span><span data-l="en">Telegram bot: @GymPulseapp</span></span></div>
   </div>
 </footer>
 <script src="site.js"></script>

@@ -1,4 +1,4 @@
-// GymPulse — секция «Возможности»: ранги, прогрессия нагрузки, карта мышц, экраны
+// GymPulse — интерактив главной: счётчики, прогрессия, ранги, карта мышц, восстановление, каталог, галерея
 (function () {
   var lang = function () { return window.gpLang ? window.gpLang() : 'ru'; };
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -6,17 +6,65 @@
   var hooks = [];
   var prevLang = window.onLang;
   window.onLang = function (l) { if (prevLang) prevLang(l); hooks.forEach(function (f) { f(); }); };
-
-  // анимации появления: линии рисуются, полосы заполняются
-  [].forEach.call(document.querySelectorAll('.draw path'), function (p) { p.setAttribute('pathLength', '1'); });
-  var targets = [].slice.call(document.querySelectorAll('.draw, .grow'));
-  if (reduce || !('IntersectionObserver' in window)) targets.forEach(function (t) { t.classList.add('in'); });
-  else {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .35 });
-    targets.forEach(function (t) { io.observe(t); });
+  function onView(el, fn, th) {
+    if (!el) return;
+    if (reduce || !('IntersectionObserver' in window)) { fn(); return; }
+    var o = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { o.disconnect(); fn(); } }, { threshold: th || 0.3 });
+    o.observe(el);
   }
 
-  // 1. Ранги силы
+  // заполняющиеся полосы (.grow, .eq-list, .ready) — по появлению
+  [].forEach.call(document.querySelectorAll('.grow, #eqc, #ready'), function (el) { onView(el, function () { el.classList.add('in'); }); });
+
+  // 1. Счётчики
+  [].forEach.call(document.querySelectorAll('[data-count]'), function (el) {
+    var n = +el.getAttribute('data-count');
+    if (reduce) return;
+    el.textContent = '0';
+    onView(el, function () {
+      var t0 = null, dur = 1200;
+      function step(t) { if (!t0) t0 = t; var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3); el.textContent = Math.round(n * e); if (p < 1) requestAnimationFrame(step); }
+      requestAnimationFrame(step);
+    }, 0.6);
+  });
+
+  // 2. Умная прогрессия: пример с диапазоном 8–12 и весом 60 lb
+  (function () {
+    var box = $('reps'); if (!box) return;
+    var steps = [].slice.call($('steps').children), timers = [], r = 8;
+    var hist = [50, 50, 55, 55, 55, 60, 60];
+    function sug() {
+      var en = lang() === 'en';
+      if (r >= 12) return { w: 65, s: '65 lb × 8', why: en ? '+5 lb: you reached the top of the range' : '+5 lb: вы дошли до верхней границы диапазона' };
+      return { w: 60, s: '60 lb × ' + (r + 1), why: en ? '+1 rep: build reps before adding weight' : '+1 повторение: сначала добираем повторы' };
+    }
+    function chart() {
+      var svg = $('pchart'), s = sug(), pts = hist.concat([s.w]), W = 320, Hh = 170, pad = 22, min = 45, max = 70;
+      var x = function (i) { return pad + i * (W - pad * 2) / (pts.length - 1); }, y = function (v) { return Hh - pad - (v - min) / (max - min) * (Hh - pad * 2); };
+      var line = hist.map(function (v, i) { return (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1); }).join(' ');
+      var last = hist.length - 1;
+      var grid = [50, 55, 60, 65].map(function (v) { return '<line x1="' + pad + '" x2="' + (W - pad) + '" y1="' + y(v) + '" y2="' + y(v) + '" class="gl"/><text x="2" y="' + (y(v) + 4) + '" class="gt">' + v + '</text>'; }).join('');
+      svg.innerHTML = grid + '<path class="pl" d="' + line + '" pathLength="1"/>' +
+        '<path class="pn" d="M' + x(last) + ' ' + y(hist[last]) + ' L' + x(pts.length - 1) + ' ' + y(s.w) + '"/>' +
+        hist.map(function (v, i) { return '<circle class="pd" cx="' + x(i) + '" cy="' + y(v) + '" r="3"/>'; }).join('') +
+        '<circle class="px" cx="' + x(pts.length - 1) + '" cy="' + y(s.w) + '" r="6"/>';
+    }
+    function out() { var s = sug(); $('dsug').textContent = s.s; $('dwhy').textContent = s.why; chart(); }
+    function play() {
+      timers.forEach(clearTimeout); timers = [];
+      steps.forEach(function (li) { li.classList.remove('on'); });
+      steps.forEach(function (li, i) { timers.push(setTimeout(function () { li.classList.add('on'); }, reduce ? 0 : 260 * (i + 1))); });
+    }
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return; r = +b.getAttribute('data-r');
+      [].forEach.call(box.children, function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      out(); play();
+    });
+    hooks.push(out); out();
+    onView($('demo'), function () { $('pchart').classList.add('in'); play(); }, 0.4);
+  })();
+
+  // 3. Ранги силы: ступени
   (function () {
     var T = [
       { n: ['Бронза', 'Bronze'], d: ['старт', 'start'], c: ['#D9A27A', '#9A5B33'] },
@@ -27,58 +75,26 @@
       { n: ['Элита', 'Elite'], d: ['элита', 'elite'], c: ['#D7A6FF', '#8E4BFF'] }
     ];
     var box = $('tiers'); if (!box) return;
-    var btns = [].slice.call(box.querySelectorAll('.tier')), cur = 2;
+    var btns = [].slice.call(box.querySelectorAll('.step')), cur = 2;
     function paint(el, i) { el.style.setProperty('--g1', T[i].c[0]); el.style.setProperty('--g2', T[i].c[1]); }
-    btns.forEach(function (b, i) { paint(b.querySelector('.gem'), i); });
+    btns.forEach(function (b, i) { paint(b, i); });
     function show(i, focus) {
       cur = i; var k = lang() === 'en' ? 1 : 0;
-      btns.forEach(function (b, j) { b.setAttribute('aria-selected', j === i ? 'true' : 'false'); b.tabIndex = j === i ? 0 : -1; });
+      btns.forEach(function (b, j) { b.setAttribute('aria-selected', j === i ? 'true' : 'false'); b.tabIndex = j === i ? 0 : -1; b.classList.toggle('past', j < i); });
       paint($('tgem'), i); $('tname').textContent = T[i].n[k]; $('tdesc').textContent = T[i].d[k];
       $('tfill').style.width = ((i + 1) / 6 * 100) + '%';
       if (focus) btns[i].focus();
     }
-    box.addEventListener('click', function (e) { var b = e.target.closest('.tier'); if (b) show(+b.getAttribute('data-t')); });
+    box.addEventListener('click', function (e) { var b = e.target.closest('.step'); if (b) show(+b.getAttribute('data-t')); });
     box.addEventListener('keydown', function (e) {
       var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
       e.preventDefault(); show((cur + d + 6) % 6, true);
     });
     hooks.push(function () { show(cur); }); show(2);
+    onView(box, function () { box.classList.add('in'); }, 0.4);
   })();
 
-  // 2. Прогрессия нагрузки (пример: диапазон 8–12, вес 60 lb)
-  (function () {
-    var box = $('reps'); if (!box) return;
-    var steps = [].slice.call($('steps').children), timer = [], r = 8;
-    var past = [{ w: 50, r: 12 }, { w: 55, r: 12 }];
-    function suggestion() {
-      var en = lang() === 'en';
-      if (r >= 12) return { s: '65 lb × 8', w: en ? '+5 lb: you reached the top of the range' : '+5 lb: вы дошли до верхней границы диапазона' };
-      return { s: '60 lb × ' + (r + 1), w: en ? '+1 rep: build reps before adding weight' : '+1 повторение: сначала добираем повторы' };
-    }
-    function hist() {
-      var rows = past.concat([{ w: 60, r: r }]), lab = lang() === 'en' ? ['earlier', 'last time', 'today'] : ['ранее', 'прошлая', 'сегодня'];
-      $('hist').innerHTML = rows.map(function (x, i) {
-        return '<div class="hb' + (i === 2 ? ' now' : '') + '"><i style="height:' + Math.round(x.r / 12 * 100) + '%"></i><b>' + x.w + '×' + x.r + '</b><span>' + lab[i] + '</span></div>';
-      }).join('');
-    }
-    function out() { var s = suggestion(); $('dsug').textContent = s.s; $('dwhy').textContent = s.w; hist(); }
-    function play() {
-      timer.forEach(clearTimeout); timer = [];
-      steps.forEach(function (li) { li.classList.remove('on'); });
-      steps.forEach(function (li, i) { timer.push(setTimeout(function () { li.classList.add('on'); }, reduce ? 0 : 280 * (i + 1))); });
-    }
-    box.addEventListener('click', function (e) {
-      var b = e.target.closest('button'); if (!b) return; r = +b.getAttribute('data-r');
-      [].forEach.call(box.children, function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      out(); play();
-    });
-    hooks.push(out); out();
-    var seen = false;
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es, o) { if (!seen && es[0].isIntersecting) { seen = true; play(); o.disconnect(); } }, { threshold: .4 }).observe($('demo'));
-    else play();
-  })();
-
-  // 3. Карта мышц: проекции, нагрузка, выбор группы
+  // 4. Карта мышц: проекции, нагрузка, выбор группы
   (function () {
     var list = $('mlist'); if (!list) return;
     var HEAT = ['#2FD27A', '#A6E03A', '#FFD233', '#FF8A1F', '#FF3B30'], OFF = '#3A3634';
@@ -112,22 +128,16 @@
         r.children[1].firstChild.style.background = c;
         r.children[2].textContent = v[g] + '%'; r.children[2].style.color = v[g] ? c : 'var(--mut)';
       });
-      info(v, k);
-    }
-    function info(v, k) {
       var n = $('mi-n'), m = $('mi-m'), s = $('mi-s');
       if (sel === null) { n.textContent = k === 'en' ? 'Pick a muscle group' : 'Выберите группу мышц'; m.textContent = k === 'en' ? 'Tap a bar to highlight it on the body.' : 'Нажмите на полосу, чтобы выделить группу на теле.'; s.textContent = ''; return; }
       n.textContent = NAMES[k][sel]; m.textContent = MUSC[k][sel];
-      s.textContent = (k === 'en' ? 'Share of this example workout: ' : 'Доля в этой тренировке-примере: ') + v[sel] + '%';
+      s.textContent = (k === 'en' ? 'Share of this workout: ' : 'Доля в этой тренировке: ') + v[sel] + '%';
     }
     $('wtabs').addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return; cur = b.getAttribute('data-w');
       [].forEach.call($('wtabs').children, function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); render();
     });
-    list.addEventListener('click', function (e) {
-      var r = e.target.closest('.mrow'); if (!r) return; var g = +r.getAttribute('data-g');
-      sel = sel === g ? null : g; render();
-    });
+    list.addEventListener('click', function (e) { var r = e.target.closest('.mrow'); if (!r) return; var g = +r.getAttribute('data-g'); sel = sel === g ? null : g; render(); });
     $('vtog').addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
       [].forEach.call($('vtog').children, function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
@@ -136,10 +146,37 @@
     hooks.push(render); render();
   })();
 
-  // 4. Лента экранов
-  var rail = $('rail');
-  if (rail && $('prev')) {
-    $('prev').addEventListener('click', function () { rail.scrollBy({ left: -252, behavior: reduce ? 'auto' : 'smooth' }); });
-    $('next').addEventListener('click', function () { rail.scrollBy({ left: 252, behavior: reduce ? 'auto' : 'smooth' }); });
-  }
+  // 5. Иллюстрации упражнений: если картинка не загрузилась, показываем нейтральную заглушку
+  [].forEach.call(document.querySelectorAll('img[data-fallback]'), function (img) {
+    function fail() { var box = img.parentNode; box.classList.add('noimg'); img.remove(); }
+    if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) { if (img.currentSrc) fail(); }
+    img.addEventListener('error', fail);
+  });
+
+  // 6. Галерея экранов
+  (function () {
+    var track = $('rail'), dots = $('gdots'); if (!track) return;
+    var items = [].slice.call(track.querySelectorAll('.g-item')), cur = 0;
+    function go(i) {
+      i = Math.max(0, Math.min(items.length - 1, i));
+      var it = items[i], left = it.offsetLeft - (track.clientWidth - it.clientWidth) / 2;
+      track.scrollTo({ left: left, behavior: reduce ? 'auto' : 'smooth' });
+    }
+    function mark(i) {
+      cur = i;
+      items.forEach(function (it, j) { it.classList.toggle('on', j === i); });
+      [].forEach.call(dots.children, function (d, j) { if (j === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+    }
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) mark(+e.target.getAttribute('data-i')); });
+      }, { root: track, rootMargin: '0px -45% 0px -45%', threshold: 0 });
+      items.forEach(function (it) { io.observe(it); });
+    }
+    $('prev').addEventListener('click', function () { go(cur - 1); });
+    $('next').addEventListener('click', function () { go(cur + 1); });
+    dots.addEventListener('click', function (e) { var d = e.target.closest('button'); if (d) go(+d.getAttribute('data-i')); });
+    track.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); } });
+    mark(0);
+  })();
 })();
