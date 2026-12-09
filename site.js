@@ -30,23 +30,23 @@
     }
   });
 
-  // Окно «скоро в магазинах»: подписка на Telegram-канал, чтобы не пропустить релиз
+  // Мягкий параллакс: элементы с data-par чуть смещаются при прокрутке (выключен при prefers-reduced-motion)
   (function () {
-    var m = document.getElementById('soon-modal'); if (!m) return;
-    var last = null;
-    function close() { m.hidden = true; document.body.style.overflow = ''; if (last && last.focus) last.focus(); }
-    function open(btn) {
-      last = btn;
-      Array.prototype.forEach.call(m.querySelectorAll('[data-store]'), function (n) { n.textContent = btn.getAttribute('data-soon'); });
-      m.hidden = false; document.body.style.overflow = 'hidden';
-      var go = m.querySelector('a.btn'); if (go) go.focus();
+    var els = [].slice.call(document.querySelectorAll('[data-par]'));
+    if (!els.length || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    var tick = false;
+    function run() {
+      tick = false;
+      var vh = innerHeight;
+      els.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        var y = (r.top + r.height / 2 - vh / 2) * parseFloat(el.getAttribute('data-par'));
+        el.style.translate = '0 ' + Math.max(-60, Math.min(60, y)).toFixed(1) + 'px';
+      });
     }
-    document.addEventListener('click', function (e) {
-      var b = e.target.closest && e.target.closest('[data-soon]');
-      if (b) { open(b); return; }
-      if (!m.hidden && (e.target === m || (e.target.closest && e.target.closest('[data-close]')))) close();
-    });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !m.hidden) close(); });
+    function on() { if (!tick) { tick = true; requestAnimationFrame(run); } }
+    addEventListener('scroll', on, { passive: true }); addEventListener('resize', on); run();
   })();
   root.classList.add('js');
   if ('IntersectionObserver' in window) {
