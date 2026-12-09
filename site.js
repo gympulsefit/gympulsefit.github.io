@@ -16,7 +16,8 @@
     if (typeof window.onLang === 'function') window.onLang(l);
   }
   window.gpLang = function () { return root.lang === 'en' ? 'en' : 'ru'; };
-  setLang(getLang(), false);
+  var fromUrl = false; try { var uq = new URLSearchParams(location.search).get('lang'); fromUrl = (uq === 'ru' || uq === 'en'); } catch (e) {}
+  setLang(getLang(), fromUrl);
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('.lang button');
     if (b) setLang(b.getAttribute('data-set'), true);
@@ -28,6 +29,25 @@
       try { navigator.clipboard.writeText(txt).then(done, pick); } catch (err) { pick(); }
     }
   });
+
+  // Окно «скоро в магазинах»: подписка на Telegram-канал, чтобы не пропустить релиз
+  (function () {
+    var m = document.getElementById('soon-modal'); if (!m) return;
+    var last = null;
+    function close() { m.hidden = true; document.body.style.overflow = ''; if (last && last.focus) last.focus(); }
+    function open(btn) {
+      last = btn;
+      Array.prototype.forEach.call(m.querySelectorAll('[data-store]'), function (n) { n.textContent = btn.getAttribute('data-soon'); });
+      m.hidden = false; document.body.style.overflow = 'hidden';
+      var go = m.querySelector('a.btn'); if (go) go.focus();
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-soon]');
+      if (b) { open(b); return; }
+      if (!m.hidden && (e.target === m || (e.target.closest && e.target.closest('[data-close]')))) close();
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !m.hidden) close(); });
+  })();
   root.classList.add('js');
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.remove('pre'); io.unobserve(x.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
