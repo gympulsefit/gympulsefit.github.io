@@ -52,7 +52,12 @@
   if ('IntersectionObserver' in window) {
     // появление блоков
     var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.remove('pre'); io.unobserve(x.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.rv').forEach(function (el) { var p = el.parentNode, k = 0; [].some.call(p.children, function (c) { if (c === el) return true; if (c.classList.contains('rv')) k++; }); if (k) el.style.setProperty('--i', Math.min(k, 6)); });
     document.querySelectorAll('.rv').forEach(function (el) { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('pre'); io.observe(el); } });
+
+    // бесконечные анимации только для видимых блоков
+    var vio = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('inview', e.isIntersecting); }); });
+    document.querySelectorAll('.hero, .home section').forEach(function (el) { vio.observe(el); });
 
     // активный раздел в меню
     var links = [].slice.call(document.querySelectorAll('nav.top ul a[href^="#"]'));

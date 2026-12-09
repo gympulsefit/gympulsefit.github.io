@@ -179,4 +179,92 @@
     track.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); } });
     mark(0);
   })();
+  // 7. Главная сцена: экраны в телефоне, карточки, наклон, свет и глубина
+  (function () {
+    var hp = $('hp'), rig = $('rig'), main = $('mainph'); if (!hp || !rig || !main) return;
+    var scr = [].slice.call(main.querySelectorAll('.scr')), cards = [].slice.call(hp.querySelectorAll('.gcard'));
+    var fine = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
+    function hydrate(all) {
+      var l = lang();
+      scr.forEach(function (sc) {
+        [].forEach.call(sc.querySelectorAll('picture'), function (pic) {
+          if (!all && pic.getAttribute('data-l') !== l) return;
+          var so = pic.querySelector('source[data-srcset]'), im = pic.querySelector('img[data-src]');
+          if (so) { so.srcset = so.getAttribute('data-srcset'); so.removeAttribute('data-srcset'); }
+          if (im) { im.src = im.getAttribute('data-src'); im.removeAttribute('data-src'); }
+        });
+      });
+    }
+    var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 1200); };
+    addEventListener('load', function () { idle(function () { hydrate(false); }); });
+    hooks.push(function () { hydrate(false); });
+    var cur = 0, auto = !reduce, timer = null, inView = true;
+    function show(i) {
+      cur = i; scr.forEach(function (s, j) { s.classList.toggle('on', j === i); });
+      var key = scr[i].getAttribute('data-scr');
+      cards.forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-scr') === key ? 'true' : 'false'); });
+    }
+    function tick() { if (auto && inView && !document.hidden) show((cur + 1) % scr.length); }
+    function start() { if (!timer && auto) timer = setInterval(tick, 4200); }
+    cards.forEach(function (c) {
+      c.addEventListener('click', function () {
+        hydrate(false); auto = false; clearInterval(timer); timer = null;
+        var key = c.getAttribute('data-scr'), i = scr.findIndex(function (s) { return s.getAttribute('data-scr') === key; });
+        show(c.getAttribute('aria-pressed') === 'true' ? 0 : i);
+      });
+    });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { inView = es[0].isIntersecting; }).observe(hp);
+    setTimeout(function () { hydrate(false); start(); }, 2600);
+
+    // наклон и блик за курсором (только мышь)
+    var glare = main.querySelector('.ph-glare'), raf = 0, px = 0, py = 0;
+    if (fine && !reduce) {
+      hp.addEventListener('pointermove', function (e) {
+        var r = hp.getBoundingClientRect(); px = (e.clientX - r.left) / r.width - .5; py = (e.clientY - r.top) / r.height - .5;
+        if (!raf) raf = requestAnimationFrame(function () {
+          raf = 0;
+          rig.style.setProperty('--ry', (px * 14).toFixed(2) + 'deg'); rig.style.setProperty('--rx', (-py * 9).toFixed(2) + 'deg');
+          if (glare) { glare.style.setProperty('--gx', (50 + px * 90).toFixed(1) + '%'); glare.style.setProperty('--gy', (py * 60).toFixed(1) + '%'); }
+          hp.style.setProperty('--lx', (px * 40).toFixed(1) + 'px'); hp.style.setProperty('--ly', (py * 30).toFixed(1) + 'px');
+        });
+      });
+      hp.addEventListener('pointerleave', function () { ['--ry', '--rx'].forEach(function (k) { rig.style.setProperty(k, '0deg'); }); hp.style.setProperty('--lx', '0px'); hp.style.setProperty('--ly', '0px'); });
+    }
+    // глубина при прокрутке
+    if (!reduce) {
+      var t2 = false;
+      addEventListener('scroll', function () {
+        if (t2) return; t2 = true;
+        requestAnimationFrame(function () {
+          t2 = false; var y = Math.min(scrollY, innerHeight); if (scrollY > innerHeight * 1.2) return;
+          rig.style.setProperty('--sy', (y * .18).toFixed(1) + 'px'); rig.style.setProperty('--sr', (y / innerHeight * 8).toFixed(2) + 'deg');
+        });
+      }, { passive: true });
+    }
+  })();
+
+  // 8. Наклон телефонов витрины и свет курсора на карточках (только мышь)
+  (function () {
+    if (reduce || !(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches)) return;
+    var raf = 0, ev = null;
+    document.addEventListener('pointermove', function (e) {
+      ev = e; if (raf) return;
+      raf = requestAnimationFrame(function () {
+        raf = 0; var t = ev.target; if (!t.closest) return;
+        var lit = t.closest('.lit');
+        if (lit) { var r = lit.getBoundingClientRect(); lit.style.setProperty('--mx', (ev.clientX - r.left) + 'px'); lit.style.setProperty('--my', (ev.clientY - r.top) + 'px'); }
+        var tl = t.closest('[data-tilt]');
+        if (tl) { var q = tl.getBoundingClientRect(), dx = (ev.clientX - q.left) / q.width - .5, dy = (ev.clientY - q.top) / q.height - .5, a = Math.min(1, Math.hypot(dx, dy) * 2) * 8; tl.style.setProperty('--tr', (-dy).toFixed(3) + ' ' + dx.toFixed(3) + ' 0 ' + a.toFixed(2) + 'deg'); }
+      });
+    }, { passive: true });
+    document.addEventListener('pointerout', function (e) { var tl = e.target.closest && e.target.closest('[data-tilt]'); if (tl && !tl.contains(e.relatedTarget)) tl.style.removeProperty('--tr'); });
+  })();
+
+  // 9. Свет фона меняется при прокрутке
+  (function () {
+    var amb = [].slice.call(document.querySelectorAll('.amb')); if (!amb.length || reduce) return;
+    var t = false;
+    function run() { t = false; var sp = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight); amb.forEach(function (a) { a.style.setProperty('--sp', sp.toFixed(4)); }); }
+    addEventListener('scroll', function () { if (!t) { t = true; requestAnimationFrame(run); } }, { passive: true }); run();
+  })();
 })();
