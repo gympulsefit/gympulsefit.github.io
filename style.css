@@ -1,22 +1,21 @@
-/* GymPulse — единая визуальная система сайта.
-   Чёрный, графит, белый + фирменный оранжевый «пульс». Оранжевый = действие, активное состояние, прогресс. */
+/* GymPulse · Olive & Bone */
 @font-face { font-family: "Manrope"; font-style: normal; font-display: swap; font-weight: 200 800; src: url(fonts/manrope-latin-wght-normal.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
 @font-face { font-family: "Manrope"; font-style: normal; font-display: swap; font-weight: 200 800; src: url(fonts/manrope-cyrillic-wght-normal.woff2) format("woff2"); unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
 @font-face { font-family: "Inter"; font-style: normal; font-display: swap; font-weight: 100 900; src: url(fonts/inter-latin-wght-normal.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
 @font-face { font-family: "Inter"; font-style: normal; font-display: swap; font-weight: 100 900; src: url(fonts/inter-cyrillic-wght-normal.woff2) format("woff2"); unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
 :root {
-  --bg: #000000;
-  --panel: #0E0E10;
-  --panel-2: #17171A;
-  --line: rgba(255, 255, 255, 0.08);
-  --line-2: rgba(255, 255, 255, 0.16);
-  --fg: #F5F5F7;
-  --mut: #A1A1A6;
-  --mut-2: #7C7C82;
-  --ac: #FF7A00;
-  --ac-2: #FFB31A;
-  --ac-soft: rgba(255, 122, 0, 0.12);
-  --on-ac: #0A0500;
+  --bg: #11120D;
+  --panel: #1C1D18;
+  --panel-2: #262721;
+  --line: rgba(107, 142, 35, 0.35);
+  --line-2: var(--line);
+  --fg: #FFFBF4;
+  --mut: #D8CFBC;
+  --mut-2: var(--mut);
+  --ac: var(--fg);
+  --ac-2: var(--mut);
+  --ac-soft: rgba(216, 207, 188, 0.12);
+  --on-ac: var(--bg);
   --ok: #30D158;
   --bad: #FF453A;
   --f-display: "Manrope", "Inter", -apple-system, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
@@ -55,14 +54,14 @@ p { margin: 0; }
 section { padding-block: clamp(72px, 10vw, 136px); }
 
 /* полоса статуса */
-.strip { background: #0A0A0B; border-bottom: 1px solid var(--line); color: var(--mut); text-align: center; font-size: 13px; font-weight: 500; }
+.strip { background: var(--bg); border-bottom: 1px solid var(--line); color: var(--mut); text-align: center; font-size: 13px; font-weight: 500; }
 .strip .wrap { padding-block: 8px; display: flex; align-items: center; justify-content: center; gap: 10px; }
 .strip .wrap::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 10px var(--ok); flex: none; }
 .strip a:hover { color: var(--fg); }
 .strip b { color: var(--fg); font-weight: 600; margin-right: 4px; }
 
 /* навигация */
-nav.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 40; background: rgba(0, 0, 0, 0.72); -webkit-backdrop-filter: saturate(1.6) blur(18px); backdrop-filter: saturate(1.6) blur(18px); border-bottom: 1px solid var(--line); }
+nav.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 40; background: rgba(17, 18, 13, 0.72); -webkit-backdrop-filter: saturate(1.6) blur(18px); backdrop-filter: saturate(1.6) blur(18px); border-bottom: 1px solid var(--line); }
 nav.top .wrap { display: flex; align-items: center; gap: 22px; min-height: var(--nav-h); }
 nav.top .logo { flex: none; display: flex; align-items: center; min-height: 44px; }
 nav.top .logo img { height: 26px; width: auto; }
@@ -80,7 +79,7 @@ nav.top .btn { min-height: 40px; padding: 9px 18px; font-size: 14px; }
 .burger svg { width: 20px; height: 20px; }
 .burger .x, .burger[aria-expanded="true"] .m { display: none; }
 .burger[aria-expanded="true"] .x { display: block; }
-.sheet { position: fixed; inset: calc(var(--nav-h) + env(safe-area-inset-top, 0px)) 0 0; z-index: 39; background: rgba(0, 0, 0, .96); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); padding: 12px 20px calc(24px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; overflow-y: auto; opacity: 0; transform: translateY(-8px); transition: opacity .25s var(--ease), transform .25s var(--ease); }
+.sheet { position: fixed; inset: calc(var(--nav-h) + env(safe-area-inset-top, 0px)) 0 0; z-index: 39; background: rgba(17, 18, 13, .96); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); padding: 12px 20px calc(24px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; overflow-y: auto; opacity: 0; transform: translateY(-8px); transition: opacity .25s var(--ease), transform .25s var(--ease); }
 .sheet[hidden] { display: none; }
 .sheet.open { opacity: 1; transform: none; }
 .sheet ul { list-style: none; margin: 0; padding: 0; }
@@ -94,8 +93,8 @@ body.menu-open { overflow: hidden; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; text-decoration: none; font-family: var(--f-body); font-weight: 600; font-size: 15.5px; letter-spacing: -0.01em; border-radius: 999px; padding: 13px 26px; border: 0; cursor: pointer; transition: transform .2s var(--ease), box-shadow .2s, background .2s, color .2s; -webkit-tap-highlight-color: transparent; }
 .btn svg { width: 18px; height: 18px; flex: none; }
 .btn-ac { background: var(--ac); color: var(--on-ac); }
-.btn-ac:hover { background: #FF8A1F; transform: translateY(-1px); box-shadow: 0 12px 32px -12px rgba(255, 122, 0, .7); }
-.btn-gh { background: transparent; color: var(--fg); box-shadow: inset 0 0 0 1px var(--line-2); }
+.btn-ac:hover { background: var(--ac-2); transform: translateY(-1px); box-shadow: 0 12px 32px -12px rgba(216, 207, 188, .7); }
+.btn-gh { background: var(--panel-2); color: var(--fg); box-shadow: inset 0 0 0 1px var(--line-2); }
 .btn-gh:hover { background: rgba(255, 255, 255, .06); }
 .btn-wh { background: var(--fg); color: #000; }
 .btn-wh:hover { transform: translateY(-1px); }
@@ -119,7 +118,7 @@ body.menu-open { overflow: hidden; }
 .store b { font-size: 18px; letter-spacing: -0.01em; line-height: 1.15; }
 
 /* подвал */
-footer { border-top: 1px solid var(--line); background: #000; }
+footer { border-top: 1px solid var(--line); background: var(--bg); }
 .foot { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; padding-block: 56px 32px; }
 .foot .brand img { height: 26px; width: auto; }
 .foot .brand p { color: var(--mut); font-size: 14px; margin-top: 14px; max-width: 30ch; }
@@ -139,7 +138,7 @@ footer small { color: var(--mut-2); font-size: 13px; }
 .doc h1.d { font-size: clamp(30px, 7.6vw, 60px); margin: 12px 0 14px; overflow-wrap: break-word; hyphens: auto; }
 .doc h2 { font-family: var(--f-display); font-weight: 650; font-size: 22px; letter-spacing: -0.025em; margin: 44px 0 12px; }
 .doc h3 { font-size: 17px; margin: 26px 0 8px; }
-.doc p, .doc li { color: #C7C7CC; line-height: 1.65; }
+.doc p, .doc li { color: var(--mut); line-height: 1.65; }
 .doc p + p { margin-top: 12px; }
 .doc ul, .doc ol { padding-left: 20px; margin: 0; display: grid; gap: 8px; }
 .doc ul + p, .doc ol + p, .doc p + ul, .doc p + ol { margin-top: 12px; }
@@ -159,7 +158,7 @@ footer small { color: var(--mut-2); font-size: 13px; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: ""; flex: none; width: 10px; height: 10px; border-right: 2px solid var(--mut); border-bottom: 2px solid var(--mut); transform: rotate(45deg) translate(-3px, -3px); transition: transform .3s var(--ease), border-color .2s; }
 .faq details[open] summary::after { transform: rotate(-135deg); border-color: var(--ac); }
-.faq summary:hover { color: #fff; }
+.faq summary:hover { color: var(--fg); }
 .faq details p { color: var(--mut); padding-bottom: 22px; max-width: 68ch; }
 .faq details a { color: var(--fg); }
 
@@ -193,3 +192,7 @@ footer small { color: var(--mut-2); font-size: 13px; }
 [data-copy].ok .c1 { display: inline; }
 .doc h1.slash::before { content: none; }
 @media (max-width: 480px) { .strip { font-size: 12px; } }
+
+.burger, .btn-gh, nav.top ul a:hover { background: var(--panel-2); }
+.btn-gh:hover, .burger:hover { background: var(--mut); color: var(--bg); }
+:focus-visible { outline: 2px solid var(--mut); outline-offset: 4px; }
