@@ -35,8 +35,8 @@
     var hist = [50, 50, 55, 55, 55, 60, 60];
     function sug() {
       var en = lang() === 'en';
-      if (r >= 12) return { w: 65, s: '65 lb × 8', why: en ? '+5 lb: you reached the top of the range' : '+5 lb: вы дошли до верхней границы диапазона' };
-      return { w: 60, s: '60 lb × ' + (r + 1), why: en ? '+1 rep: build reps before adding weight' : '+1 повторение: сначала добираем повторы' };
+      if (r >= 12) return { w: 65, s: '65\u00a0lb × 8', why: en ? '+5\u00a0lb: you reached the top of the range' : '+5\u00a0lb: верхняя граница диапазона достигнута' };
+      return { w: 60, s: '60\u00a0lb × ' + (r + 1), why: en ? '+1 rep: build reps before adding weight' : '+1 повторение: сначала добираем повторы' };
     }
     function chart() {
       var svg = $('pchart'), s = sug(), pts = hist.concat([s.w]), W = 320, Hh = 170, pad = 22, min = 45, max = 70;
@@ -129,7 +129,7 @@
         r.children[2].textContent = v[g] + '%'; r.children[2].style.color = v[g] ? c : 'var(--mut)';
       });
       var n = $('mi-n'), m = $('mi-m'), s = $('mi-s');
-      if (sel === null) { n.textContent = k === 'en' ? 'Pick a muscle group' : 'Выберите группу мышц'; m.textContent = k === 'en' ? 'Tap a bar to highlight it on the body.' : 'Нажмите на полосу, чтобы выделить группу на теле.'; s.textContent = ''; return; }
+      if (sel === null) { n.textContent = k === 'en' ? 'Pick a muscle group' : 'Выбери группу мышц'; m.textContent = k === 'en' ? 'Tap a bar to highlight it on the body.' : 'Нажми на полосу, чтобы выделить группу на теле.'; s.textContent = ''; return; }
       n.textContent = NAMES[k][sel]; m.textContent = MUSC[k][sel];
       s.textContent = (k === 'en' ? 'Share of this workout: ' : 'Доля в этой тренировке: ') + v[sel] + '%';
     }

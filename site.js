@@ -38,7 +38,13 @@
 
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('.lang button');
-    if (b) setLang(b.getAttribute('data-set'), true);
+    if (b) {
+      var language = b.getAttribute('data-set');
+      setLang(language, true);
+      var url = new URL(location.href);
+      url.searchParams.set('lang', language);
+      history.replaceState(history.state, '', url);
+    }
     var c = e.target.closest && e.target.closest('[data-copy]');
     if (c) {
       var src = document.getElementById(c.getAttribute('data-copy')), txt = src ? src.textContent.trim() : '';
@@ -76,11 +82,24 @@
     // липкая кнопка на телефоне: после первого экрана и до финального блока
     var bar = document.getElementById('stickycta'), hero = document.querySelector('[data-hero]'), end = document.getElementById('download');
     if (bar && hero) {
-      var st = { hero: true, end: false };
-      var upd = function () { var show = !st.hero && !st.end; bar.classList.toggle('show', show); bar.setAttribute('aria-hidden', show ? 'false' : 'true'); bar.querySelectorAll('a').forEach(function (a) { a.tabIndex = show ? 0 : -1; }); };
-      new IntersectionObserver(function (es) { st.hero = es[0].isIntersecting; upd(); }).observe(hero);
-      if (end) new IntersectionObserver(function (es) { st.end = es[0].isIntersecting; upd(); }).observe(end);
-      upd();
+      var sections = [hero, end, document.getElementById('plans')].filter(Boolean);
+      var visible = new Set([hero]);
+      var links = bar.querySelectorAll('a');
+      function updateBar() {
+        var show = visible.size === 0;
+        bar.classList.toggle('show', show);
+        bar.setAttribute('aria-hidden', show ? 'false' : 'true');
+        links.forEach(function (link) { link.tabIndex = show ? 0 : -1; });
+      }
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) visible.add(entry.target);
+          else visible.delete(entry.target);
+        });
+        updateBar();
+      });
+      sections.forEach(function (section) { observer.observe(section); });
+      updateBar();
     }
   }
 

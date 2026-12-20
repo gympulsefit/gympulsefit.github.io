@@ -43,10 +43,10 @@ picture { display: block; }
 html:not([lang="en"]) [data-l="en"], html[lang="en"] [data-l="ru"] { display: none !important; }
 
 /* типографика */
-.d { font-family: var(--f-display); font-weight: 700; letter-spacing: -0.04em; line-height: 1.04; text-wrap: balance; }
+.d { font-family: var(--f-display); font-weight: 700; letter-spacing: -0.04em; line-height: 1.1; text-wrap: balance; }
 .eyebrow { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; letter-spacing: 0; color: var(--mut); }
-.eyebrow::before, .slash::before { content: "/"; color: var(--ac); font-weight: 700; }
-.slash::before { margin-right: .18em; }
+h2, h3, summary { text-wrap: balance; }
+p, .doc li, .plan li { text-wrap: pretty; }
 .lead { color: var(--mut); font-size: clamp(17px, 1.6vw, 19px); line-height: 1.5; max-width: 56ch; }
 h2.d { font-size: clamp(34px, 5vw, 60px); margin: 12px 0 16px; }
 h3 { font-family: var(--f-display); font-weight: 650; font-size: 21px; letter-spacing: -0.025em; margin: 0 0 8px; line-height: 1.2; }
@@ -154,7 +154,7 @@ footer small { color: var(--mut-2); font-size: 13px; }
 /* вопросы */
 .faq { display: grid; border-top: 1px solid var(--line); }
 .faq details { border-bottom: 1px solid var(--line); }
-.faq summary { cursor: pointer; list-style: none; padding: 22px 0; font-weight: 600; font-size: 17px; letter-spacing: -0.02em; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 44px; }
+.faq summary { cursor: pointer; list-style: none; padding: 22px 4px 22px 0; font-weight: 600; font-size: 17px; letter-spacing: -0.02em; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 44px; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: ""; flex: none; width: 10px; height: 10px; border-right: 2px solid var(--mut); border-bottom: 2px solid var(--mut); transform: rotate(45deg) translate(-3px, -3px); transition: transform .3s var(--ease), border-color .2s; }
 .faq details[open] summary::after { transform: rotate(-135deg); border-color: var(--ac); }
@@ -190,7 +190,6 @@ footer small { color: var(--mut-2); font-size: 13px; }
 /* кнопка копирования: подпись меняется после успеха */
 [data-copy] .c1, [data-copy].ok .c0 { display: none; }
 [data-copy].ok .c1 { display: inline; }
-.doc h1.slash::before { content: none; }
 @media (max-width: 480px) { .strip { font-size: 12px; } }
 
 .burger, .btn-gh, nav.top ul a:hover { background: var(--panel-2); }
