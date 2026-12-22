@@ -3,34 +3,68 @@
   <head>
     <meta charset="utf-8" />
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
     <title>GymPulse</title>
+    <!-- Telegram Mini App SDK: must load before the app bundle -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
     <style id="expo-reset">
-      /* These styles make the body full-height */
       html,
       body {
         height: 100%;
+        margin: 0;
+        background: #171717;
       }
       /* These styles disable body scrolling if you are using <ScrollView> */
       body {
         overflow: hidden;
       }
-      /* These styles make the root element full-height */
       #root {
         display: flex;
-        height: 100%;
         flex: 1;
+        height: var(--gp-vh);
+      }
+    </style>
+    <!--
+      Безопасные зоны и высота. data-tg на <html> ставит src/telegram/webApp.js, только внутри Telegram.
+      Переменные --tg-* напрямую не используем: SDK и в обычном браузере выставляет --tg-viewport-stable-height: 100vh,
+      а 100vh на телефоне уходит под панель браузера.
+    -->
+    <style id="gp-safe-area">
+      :root {
+        --gp-vh: 100%;
+        --gp-safe-top: env(safe-area-inset-top, 0px);
+        --gp-safe-bottom: env(safe-area-inset-bottom, 0px);
+        --gp-safe-left: env(safe-area-inset-left, 0px);
+        --gp-safe-right: env(safe-area-inset-right, 0px);
+      }
+      @supports (height: 100dvh) {
+        :root {
+          --gp-vh: 100dvh;
+        }
+      }
+      html[data-tg] {
+        --gp-vh: var(--tg-viewport-stable-height, 100dvh);
+        --gp-safe-top: calc(var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px));
+        --gp-safe-bottom: var(--tg-safe-area-inset-bottom, 0px);
+        --gp-safe-left: var(--tg-safe-area-inset-left, 0px);
+        --gp-safe-right: var(--tg-safe-area-inset-right, 0px);
+      }
+      /* широкий экран: приложение — колонка 480px по центру, вырез сбоку обычно уже вне её */
+      @media (min-width: 560px) {
+        html[data-tg] #root {
+          --gp-safe-left: max(0px, calc(var(--tg-safe-area-inset-left, 0px) - (100vw - 480px) / 2));
+          --gp-safe-right: max(0px, calc(var(--tg-safe-area-inset-right, 0px) - (100vw - 480px) / 2));
+        }
       }
     </style>
   <meta name="theme-color" content="#000000">
 <link rel="icon" href="/app/favicon.ico"/></head>
 
   <body>
-    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/app/_expo/static/js/web/index-29d9cb5dbce6594b76acfbebd0df2768.js" defer></script>
+  <script src="/app/_expo/static/js/web/index-7df32a45c1069572715a4a950e5a5189.js" defer></script>
 </body>
 </html>
