@@ -887,6 +887,7 @@ $('del-no').onclick = () => { $('del-box').hidden = true; $('del').hidden = fals
 $('del-yes').onclick = async () => {
   busy($('del-yes'), true);
   try { await sb.storage.from('avatars').remove([U.id + '/avatar.jpg']); } catch (e) {}
+  try { const b = sb.storage.from('body-scans'); for (let i = 0; i < 20; i++) { const { data } = await b.list(U.id, { limit: 100 }); if (!data || !data.length) break; const r = await b.remove(data.map(f => U.id + '/' + f.name)); if (r.error || !r.data.length) break; } } catch (e) {}
   const { error } = await sb.rpc('delete_my_account'); busy($('del-yes'), false);
   if (error) return msg(error.message);
   await sb.auth.signOut(); U = null; $('del-box').hidden = true; $('del').hidden = false; show('login'); msg(t('deleted'), true);
