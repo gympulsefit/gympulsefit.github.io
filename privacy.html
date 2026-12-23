@@ -71,7 +71,7 @@
   <div class="wrap">
     <div class="eyebrow"><span data-l="ru">Документы</span><span data-l="en">Legal</span></div>
     <h1 class="d slash"><span data-l="ru">Политика конфиденциальности</span><span data-l="en">Privacy policy</span></h1>
-    <p class="meta"><span data-l="ru">GymPulse · действует с 4 декабря 2026</span><span data-l="en">GymPulse · effective December 4, 2026</span></p>
+    <p class="meta"><span data-l="ru">GymPulse · действует с 23 декабря 2026</span><span data-l="en">GymPulse · effective December 23, 2026</span></p>
 
     <div data-l="ru">
       <h2>1. Общие положения</h2>
@@ -162,6 +162,25 @@
       <p>GymPulse не использует передаваемые фотографии и запросы для самостоятельного обучения моделей искусственного интеллекта или рекламного профилирования пользователей.</p>
       <p>База продуктов и штрихкодов может использовать внешние источники, включая Open Food Facts, для поиска и отображения информации о продуктах.</p>
       <p>Результаты ИИ-обработки могут содержать неточности и предназначены исключительно для информационных целей.</p>
+      <p><b>Недельный AI-разбор (GymPulse Max)</b></p>
+      <p>Разбор создаётся, только если пользователь открыл его в приложении и дал согласие. Для подготовки разбора на сервер GymPulse и затем в Google Gemini API передаются сводные данные за прошедшую неделю:</p>
+      <ul>
+        <li>число тренировок, их общее время и объём нагрузки в сравнении с предыдущей неделей;</li>
+        <li>выполнение недельной цели и серия недель, в которые она выполнена;</li>
+        <li>число дней тренировок подряд;</li>
+        <li>число рекордов и лучшие из них: название упражнения, вес и повторения или время;</li>
+        <li>число подходов по группам мышц в сравнении с обычным;</li>
+        <li>число дней с записями о питании, а если их не меньше трёх, также средние калории и белок и дневная норма;</li>
+        <li>выбранная цель тренировок.</li>
+      </ul>
+      <p>Имя, адрес электронной почты, идентификатор аккаунта, фотографии и полный дневник тренировок и питания в Google для этой функции не передаются. Названия упражнений, которые пользователь создал сам, передаются в том виде, в каком он их записал.</p>
+      <p>Готовый разбор и использованные для него данные хранятся в аккаунте пользователя и удаляются вместе с аккаунтом. Отозвать согласие или удалить отдельный разбор можно, написав на gympulse.development@gmail.com.</p>
+      <p><b>AI Body Scan</b></p>
+      <p>Body Scan даёт визуальную оценку телосложения по фотографии, которую пользователь выбрал сам. Анализ выполняется только после его согласия.</p>
+      <p>Для анализа на сервер GymPulse и затем в Google Gemini API передаются фотография тела и, если они указаны в профиле, пол, возраст, рост и вес. Имя, адрес электронной почты и идентификатор аккаунта вместе с фотографией в Google не передаются. Если на снимке видно лицо, оно передаётся как часть фотографии. GymPulse не использует Body Scan для распознавания лица или установления личности.</p>
+      <p>После успешного анализа фотография, оценки и текст отчёта сохраняются в закрытом хранилище аккаунта. Другие пользователи не имеют к ним доступа. В мобильном приложении копия фотографии может храниться и на устройстве. Если пользователь сам делится карточкой результата, её увидят те, кому он её отправил.</p>
+      <p>GymPulse не сохраняет на сервере фотографии, которые не прошли проверку, в том числе полностью обнажённые и те, на которых человек выглядит младше 18 лет. Такая проверка выполняется автоматически, поэтому до её завершения фотография уже передана в Google.</p>
+      <p>Скан вместе с фотографией можно удалить в истории Body Scan. При удалении аккаунта удаляются все сканы и фотографии на сервере. Отозвать согласие можно, написав на gympulse.development@gmail.com.</p>
       <h3>2.5. Социальные функции</h3>
       <p>При использовании социального функционала GymPulse могут обрабатываться:</p>
       <ul>
@@ -215,7 +234,7 @@
         <li>Синхронизация — сохранение данных между устройствами.</li>
         <li>Тренировки — ведение дневника, история, рекорды и статистика.</li>
         <li>Питание — расчёт калорий, БЖУ и ведение пищевого дневника.</li>
-        <li>Искусственный интеллект — распознавание продуктов и анализ изображений.</li>
+        <li>Искусственный интеллект — распознавание продуктов, анализ изображений и подготовка недельного разбора тренировок и питания.</li>
         <li>Социальные функции — друзья, профили, подписки и блокировки.</li>
         <li>Рейтинг — расчёт и отображение результатов участников.</li>
         <li>Поддержка — обработка обращений и техническая помощь.</li>
@@ -262,6 +281,7 @@
       <p><b>3. Google LLC — Gemini API</b></p>
       <p>Используется для распознавания продуктов, анализа фотографий еды и обработки текстовых запросов с применением искусственного интеллекта.</p>
       <p>При использовании ИИ-функций соответствующие фотографии, текстовые запросы и необходимые технические данные могут передаваться Google для обработки.</p>
+      <p>Также используется для подготовки недельного AI-разбора и анализа фотографий тела в AI Body Scan. Состав передаваемых данных указан в разделе 2.4.</p>
       <p><b>4. RevenueCat</b></p>
       <p>Используется для управления подписками, проверки статуса покупок и синхронизации информации о платных функциях.</p>
       <p><b>5. Apple и Google</b></p>
@@ -324,6 +344,7 @@
         <li>данные питания;</li>
         <li>замеры тела;</li>
         <li>фотографии профиля;</li>
+        <li>фотографии и результаты AI Body Scan;</li>
         <li>социальные связи и сведения, связанные с аккаунтом;</li>
         <li>другие пользовательские записи, относящиеся к удаляемому аккаунту.</li>
       </ul>
@@ -358,12 +379,15 @@
       <p>Пользователи, не достигшие возраста самостоятельного предоставления согласия на обработку персональных данных в соответствии с законодательством своей страны, должны получать необходимое разрешение родителя или законного представителя, если оно требуется законом.</p>
       <p>GymPulse не осуществляет намеренный сбор персональных данных детей младше установленного минимального возраста.</p>
       <p>Если станет известно, что аккаунт был создан с нарушением возрастных требований, GymPulse вправе ограничить его использование и принять меры по удалению соответствующих данных в соответствии с законодательством.</p>
+      <p>AI Body Scan предназначен только для пользователей от 18 лет.</p>
       <h2>12. Функции искусственного интеллекта и информационные ограничения</h2>
       <p>ИИ-функции GymPulse предназначены для помощи пользователям в ведении дневника питания, распознавании продуктов и обработке информации о питании.</p>
       <p>Результаты распознавания изображений, расчёты калорийности, БЖУ и другие автоматически сформированные сведения могут содержать неточности.</p>
       <p>Такие результаты носят информационный характер и не являются медицинской диагностикой, назначением лечения или профессиональной медицинской рекомендацией.</p>
       <p>GymPulse не гарантирует абсолютную точность автоматического распознавания продуктов и пищевой ценности.</p>
       <p>Пользователь самостоятельно принимает решения относительно питания и использования полученных результатов.</p>
+      <p>Недельный AI-разбор содержит общие рекомендации по тренировкам и питанию. Он может содержать ошибки и не заменяет консультацию врача или тренера.</p>
+      <p>Оценка Body Scan основана на одной фотографии и зависит от света, позы и ракурса. Она не измеряет процент жира или мышечную массу и не является медицинским заключением.</p>
       <h2>13. Настройки приватности и пользовательский контент</h2>
       <p>Пользователь самостоятельно управляет доступностью определённых сведений своего профиля посредством настроек конфиденциальности.</p>
       <p>Доступные настройки могут включать:</p>
@@ -500,6 +524,25 @@
       <p>GymPulse does not use the photos and queries you send to train AI models itself or to profile users for advertising.</p>
       <p>The product and barcode database may use external sources, including Open Food Facts, to look up and display product information.</p>
       <p>AI results may contain inaccuracies and are for informational purposes only.</p>
+      <p><b>Weekly AI review (GymPulse Max)</b></p>
+      <p>A review is created only if the user opens it in the app and gives consent. To prepare it, summary data for the past week is sent to the GymPulse server and then to the Google Gemini API:</p>
+      <ul>
+        <li>number of workouts, their total time, and training volume compared with the previous week;</li>
+        <li>whether the weekly goal was met and for how many weeks in a row;</li>
+        <li>number of consecutive training days;</li>
+        <li>number of personal records and the best of them: exercise name, weight and reps or time;</li>
+        <li>number of sets per muscle group compared with the usual level;</li>
+        <li>number of days with nutrition entries and, if there are at least three, average calories and protein and the daily target;</li>
+        <li>the selected training goal.</li>
+      </ul>
+      <p>The user’s name, email address, account identifier, photos, and full training and nutrition diaries are not sent to Google for this feature. Names of exercises created by the user are sent as written.</p>
+      <p>The review and the data used for it are stored in the user’s account and deleted together with the account. To withdraw consent or delete an individual review, write to gympulse.development@gmail.com.</p>
+      <p><b>AI Body Scan</b></p>
+      <p>Body Scan gives a visual assessment of physique from a photo chosen by the user. The analysis runs only after the user gives consent.</p>
+      <p>For the analysis, the body photo and, if provided in the profile, sex, age, height and weight are sent to the GymPulse server and then to the Google Gemini API. The user’s name, email address and account identifier are not sent to Google with the photo. If a face is visible, it is sent as part of the photo. GymPulse does not use Body Scan for facial recognition or to identify a person.</p>
+      <p>After a successful analysis, the photo, scores and report are saved in the account’s private storage. Other users have no access to them. In the mobile app, a copy of the photo may also be kept on the device. If the user shares a result card, it is visible to those they send it to.</p>
+      <p>GymPulse does not save on its server photos that fail the check, including fully nude photos and photos where the person looks under 18. This check is automated, so the photo has already been sent to Google before it is completed.</p>
+      <p>A scan and its photo can be deleted in Body Scan history. When an account is deleted, all scans and photos on the server are deleted. To withdraw consent, write to gympulse.development@gmail.com.</p>
       <h3>2.5. Social features</h3>
       <p>When you use the social features, GymPulse may process:</p>
       <ul>
@@ -553,7 +596,7 @@
         <li>Sync — keeping your data across devices.</li>
         <li>Training — log, history, records and statistics.</li>
         <li>Nutrition — calculating calories and macros and keeping the food diary.</li>
-        <li>Artificial intelligence — recognizing foods and analyzing images.</li>
+        <li>Artificial intelligence — recognizing foods, analyzing images and preparing the weekly training and nutrition review.</li>
         <li>Social features — friends, profiles, follows and blocks.</li>
         <li>Leaderboard — calculating and showing participants’ results.</li>
         <li>Support — handling requests and technical help.</li>
@@ -600,6 +643,7 @@
       <p><b>3. Google LLC — Gemini API</b></p>
       <p>Used to recognize foods, analyze food photos and process text queries with artificial intelligence.</p>
       <p>When you use AI features, the relevant photos, text queries and necessary technical data may be sent to Google for processing.</p>
+      <p>It is also used to prepare the weekly AI review and to analyze body photos in AI Body Scan. The data sent is listed in section 2.4.</p>
       <p><b>4. RevenueCat</b></p>
       <p>Used to manage subscriptions, verify purchase status and sync information about paid features.</p>
       <p><b>5. Apple and Google</b></p>
@@ -662,6 +706,7 @@
         <li>nutrition data;</li>
         <li>body measurements;</li>
         <li>profile photos;</li>
+        <li>AI Body Scan photos and results;</li>
         <li>social connections and information related to the account;</li>
         <li>other user records belonging to the deleted account.</li>
       </ul>
@@ -696,12 +741,15 @@
       <p>Users who have not reached the age of independent consent to personal data processing under the law of their country must obtain the necessary permission from a parent or legal guardian, if required by law.</p>
       <p>GymPulse does not knowingly collect personal data of children under the minimum age.</p>
       <p>If it becomes known that an account was created in violation of the age requirements, GymPulse may restrict its use and take steps to delete the relevant data in accordance with the law.</p>
+      <p>AI Body Scan is intended only for users aged 18 or over.</p>
       <h2>12. Artificial intelligence features and informational limitations</h2>
       <p>GymPulse’s AI features are intended to help users keep a food diary, recognize foods and process nutrition information.</p>
       <p>Image recognition results, calorie and macro calculations and other automatically generated information may contain inaccuracies.</p>
       <p>Such results are informational and are not a medical diagnosis, treatment or professional medical advice.</p>
       <p>GymPulse does not guarantee the absolute accuracy of automatic food recognition and nutritional values.</p>
       <p>You make your own decisions about nutrition and how to use the results.</p>
+      <p>The weekly AI review contains general training and nutrition suggestions. It may contain errors and does not replace advice from a doctor or a coach.</p>
+      <p>A Body Scan assessment is based on a single photo and depends on lighting, pose and angle. It does not measure body fat percentage or muscle mass and is not a medical opinion.</p>
       <h2>13. Privacy settings and user content</h2>
       <p>You control the availability of certain information in your profile through privacy settings.</p>
       <p>Available settings may include:</p>
